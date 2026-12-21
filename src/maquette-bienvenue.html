@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABYSS, bienvenue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Alegreya+SC:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#121318; --eau:#181a21; --os:#ddd5c3; --cendre:#9b978c; --suie:#44464f; --fil:#2a2c34;
+  --sang:#b65a3c; --sang2:#6e3526; --vert:#93a596; --mousse:#6d7d72; --vase:#252831;
+  --pierre:#2b2e37; --pierre2:#21242c; --pierre-hi:#363a45;
+  --serif:'Alegreya',Georgia,serif; --sc:'Alegreya SC','Alegreya',Georgia,serif;
+  --lit:'Courier Prime','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0a0b0e}
+body{color:var(--cendre);font:18px/1.55 var(--serif);min-height:100vh;overflow-x:hidden;background:transparent}
+::selection{background:var(--vert);color:var(--noir)}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:1px solid var(--vert);outline-offset:3px}
+h1,h2,h3,p{font-weight:400}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--noir)}
+::-webkit-scrollbar-thumb{background:var(--suie);border-radius:9px}
+
+/* image de fond : tout le site, personnage entier et réduit */
+.bg{position:fixed;inset:0;z-index:-2;background:#0a0b0e;overflow:hidden}
+.bg img{position:absolute;left:50%;top:50%;width:min(80vw,76vh);aspect-ratio:1/1;object-fit:contain;transform:translate(-50%,-50%);
+  opacity:.5;filter:saturate(.8) contrast(1.05);
+  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a0b0e99 0,#0a0b0e66 40%,#0a0b0eaa 100%)}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.03;background-image:radial-gradient(var(--os) .6px,transparent 0);background-size:19px 23px}
+
+.in{
+max-width:1380px;
+margin:0 auto;
+padding:0 22px;
+text-shadow:0 1px 8px #000d
+
+}
+textarea,input,.cmd-carte,.plaque,.dalle{text-shadow:none}
+b,strong{font-weight:700;color:var(--os)}
+
+.has-enc{position:relative;display:inline-block}
+.enc{position:absolute;left:0;right:0;bottom:-4px;width:100%;height:6px;color:var(--sang);pointer-events:none}
+
+/* en-tête */
+.hd{padding-top:16px}
+.marque{display:flex;align-items:flex-end;gap:4px 16px;flex-wrap:wrap}
+.logo{font:800 80px/1 var(--sc);letter-spacing:.06em;color:var(--os)}  
+.devise{font:italic 14px/1.3 var(--serif);color:var(--cendre);padding-bottom:2px}
+.nav{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:10px;font:15px var(--sc);letter-spacing:.02em}
+.nav a{position:relative;display:inline-block;padding-bottom:6px;color:var(--cendre);transition:color .3s}
+.nav a:hover,.nav a.on{color:var(--os)}
+.nav a .enc{bottom:0;height:5px}
+
+/* accueil */
+.hero{padding:22px 0 0}
+.hero h1{font:700 32px/1.1 var(--serif);color:var(--os)}
+.chapo{margin-top:6px;font:italic 16px/1.4 var(--serif);color:var(--os);max-width:640px}
+.circ{position:relative;display:inline-block;white-space:nowrap}
+.circ svg{position:absolute;left:-7px;top:-5px;width:calc(100% + 14px);height:calc(100% + 10px);overflow:visible;pointer-events:none}
+
+/* sections compactes : texte en bloc à gauche, champs à droite */
+.sec{padding:20px 0 4px}
+.sec-h{font:700 22px/1.15 var(--serif);color:var(--os)}
+.sub{font:italic 14px var(--serif);color:var(--cendre);margin-left:8px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 26px;align-items:start;margin-top:10px}
+.row>*{min-width:0}
+.txt p+p{margin-top:8px}
+.n{color:var(--sang);font:700 17px var(--serif);margin-right:6px}
+
+/* plaque de la règle */
+.plaque{position:relative;width:200px;margin-left:auto;text-align:center;padding:56px 16px 26px;
+  background:repeating-linear-gradient(118deg,transparent 0 6px,#0000000b 6px 7px),linear-gradient(180deg,var(--pierre-hi) 0,var(--pierre) 34%,var(--pierre2) 100%);
+  border:1px solid var(--suie);border-radius:100px 100px 4px 4px/76px 76px 4px 4px;
+  box-shadow:inset 0 0 0 7px #2b2e37,inset 0 0 0 8px #44464f}
+.pl-k{font:italic 13px var(--serif);color:var(--cendre)}
+.pl-big{font:700 21px/1.1 var(--serif);color:var(--os);margin:4px 0 6px}
+.pl-sub{font:13px var(--sc);letter-spacing:.05em;color:var(--cendre)}
+.sceau-fin{position:absolute;right:-10px;bottom:-10px;transform:rotate(7deg);border:2px double var(--sang);color:var(--sang);background:#121318dd;padding:2px 8px 0;font:500 12px/1.1 var(--sc);letter-spacing:.08em;text-transform:uppercase}
+
+/* champs */
+.lab{display:block;font:italic 13px var(--serif);color:var(--cendre);margin:0 0 3px}
+textarea,input{display:block;width:100%;background:var(--vase);border:0;border-radius:8px;padding:7px 10px;color:var(--os);transition:background .2s}
+textarea{min-height:92px;resize:vertical;font:12px/1.5 var(--lit)}
+input{font:14px/1.4 var(--serif)}
+textarea:focus,input:focus{background:var(--pierre);outline:1px solid var(--vert)}
+::placeholder{color:var(--cendre);opacity:.7;font-style:italic}
+.btn{position:relative;background:none;border:0;color:var(--cendre);font:500 14px var(--sc);letter-spacing:.02em;padding:5px 2px 9px;margin-top:4px;transition:color .3s}
+.btn .enc{bottom:2px;height:5px;color:var(--suie)}
+.btn:hover{color:var(--os)}
+
+.imp{color:var(--cendre)}
+.imp strong{color:var(--sang);font-weight:700}
+.cav{font:inherit;border:0;padding:0 3px;border-radius:2px;background:var(--os);color:transparent;cursor:pointer;transition:background .3s,color .3s;text-shadow:none}
+.cav:hover{background:#efe8d8}
+.cav.vu{background:#93a59633;color:var(--os)}
+
+/* commandes du terminal */
+.cmds-nom{display:flex;align-items:center;gap:8px;max-width:300px;margin:6px 0 0;font:italic 13px var(--serif);color:var(--cendre)}
+.cmds-nom input{width:9em;flex:none}
+.cmd p{font:italic 13px/1.4 var(--serif);color:var(--cendre);margin-top:4px}
+.cmd-carte{background:var(--eau);border:1px solid var(--fil);border-radius:9px;overflow:hidden}
+.cmd-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 0 12px;border-bottom:1px solid var(--fil)}
+.cmd-os{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}
+.cmd-os button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0 5px;margin-bottom:-1px;font:13px var(--sc);color:var(--cendre);white-space:nowrap;transition:color .25s,border-color .25s}
+.cmd-os button:hover{color:var(--os)}
+.cmd-os button[aria-selected=true]{color:var(--os);border-bottom-color:var(--sang)}
+.cmd-copie{flex:none;display:grid;place-items:center;width:26px;height:26px;padding:0;background:none;border:0;border-radius:6px;color:var(--cendre);transition:color .25s,background .25s}
+.cmd-copie:hover,.cmd-copie:focus-visible{color:var(--os);background:var(--vase)}
+.cmd-copie.fait{color:var(--vert)}
+.cmd-copie svg{display:block;width:14px;height:14px}
+.cmd-carte pre{margin:0;padding:8px 12px;font:12px/1.5 var(--lit);color:var(--os);white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd-carte code{color:inherit;word-break:normal;font:inherit}
+
+/* le fond */
+.conseq{font:italic 17px var(--serif);color:var(--os);margin-top:6px}
+.magique{margin-top:2px}
+.magique a{font:700 16px var(--serif);color:var(--os);border-bottom:1px solid var(--sang)}
+.club{font:700 17px/1.3 var(--serif);color:var(--os);margin-top:8px}
+.club span{display:block;color:var(--cendre);font-weight:500}
+
+/* la dalle et la cire */
+.tombe{text-align:center}
+.dalle{position:relative;aspect-ratio:4/5;max-width:180px;margin:0 auto}
+.dalle svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--suie);stroke-width:1;transition:stroke .7s}
+.dalle.grave svg{stroke:var(--os)}
+.epi{position:absolute;inset:24% 16% 12%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.epi small{font:italic 12px var(--serif);color:var(--cendre)}
+.epi .grade{font:700 17px/1.1 var(--serif);color:var(--os);min-height:2.2em;overflow-wrap:anywhere}
+.epi .bloc{font:italic 12px/1.3 var(--serif);color:var(--cendre);max-width:20ch;border-bottom:1px dotted var(--suie);padding-bottom:4px}
+.cire{--t:0;position:relative;width:70px;height:70px;margin:-24px auto 0;display:grid;place-items:center;padding:0;border:0;background:none;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.cire:disabled{opacity:.28;cursor:not-allowed}
+.cire.presse{transform:scale(.94)}
+.cire svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cire .pate{fill:var(--sang);transform-origin:50% 50%;transform:scale(calc(1 + var(--t)*.1))}
+.cire .tour{fill:none;stroke:var(--os);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--t));transform:rotate(-90deg);transform-origin:50% 50%}
+.cire .mc{fill:none;stroke:#2c100a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:calc(.45 + var(--t)*.55)}
+.cire-mot{font:italic 14px var(--serif);color:var(--cendre);margin-top:4px;min-height:1.5em}
+.pied{height:28px}
+
+@media(max-width:760px){
+  .in{padding:0 16px}
+  .row{grid-template-columns:1fr}
+  .plaque{margin:6px auto 0}
+  .hero h1{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><img src="johan.jpg" alt=""></div>
+<div class="grain"></div>
+
+<div class="in">
+<header class="hd">
+  <div class="marque">
+    <a class="logo" href="#haut">HiveQG</a>
+    <div class="devise">Forum francophone libre, sans modération ni censure. Anonymat garanti*</div>
+  </div>
+  <nav class="nav" aria-label="Principal">
+    <a class="on" href="#haut">bienvenue<svg class="enc" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 5C20 2 39 6 57 4S86 1 99 3C80 5 66 7 45 6.500S15 8 1 5Z"/></svg></a>
+    <a href="#inscription">s’enterrer</a>
+    <a href="#haut">la veillée</a>
+    <a href="#haut">lexique</a>
+  </nav>
+</header>
+
+<section class="hero" id="haut">
+  <h1>Bienvenue sur Abyss.</h1>
+  <p class="chapo">Le forum où on te promet l’anonymat total… et où on te regarde de travers si tu oses y croire à <span class="circ">100 %<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path d="M8 27C4 11 38 3 68 5S118 13 113 30 82 47 48 44 10 41 8 27Z" fill="none" stroke="#b65a3c" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>.</p>
+</section>
+
+<section class="sec" id="regle">
+  <div class="row">
+    <div class="txt">
+      <p>Tu es le/la bienvenu·e ici à <b>une seule condition : pas de contenu PD</b> (lien, photo, topics…). Ici, non. Jamais. C’est la règle n° 1.</p>
+      <p><b>Tout le reste ? Libre.</b> Absolument libre tant que tu respectes cette unique règle. Tu veux raconter ta vie, ta haine, tes théories foireuses, tes plans de domination mondiale ou juste insulter le système ? Vas-y.</p>
+    </div>
+    <div class="plaque">
+      <div class="pl-k">une seule condition</div>
+      <div class="pl-big">Pas de contenu PD</div>
+      <div class="pl-sub">(lien, photo, topics…)</div>
+      <div class="sceau-fin">règle n° 1</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="inscription">
+  <h2 class="sec-h">L’inscription<span class="sub">(parce qu’il faut bien faire semblant d’être sérieux)</span></h2>
+  <p style="margin-top:6px;max-width:760px">On a conçu le processus pour qu’il soit le plus sobre possible. Pas de mot de passe, pas de « vérifie ton compte », pas de captcha à la con. <b>Juste de la crypto et de la paranoïa saine.</b> Étape unique qui compte vraiment : <b class="has-enc">ta clé publique<svg class="enc" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 5C20 2 39 6 57 4S86 1 99 3C80 5 66 7 45 6.500S15 8 1 5Z"/></svg></b>.</p>
+
+  <div class="row">
+    <p class="txt"><b>Tu as déjà une clé PGP ?</b> Colle-la dans le champ prévu et « maintiens la cire ».</p>
+    <div>
+      <label class="lab" for="champ-cle">ta clé publique</label>
+      <textarea id="champ-cle" spellcheck="false" placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----"></textarea>
+      <button type="button" class="btn" id="b-essai">je veux juste essayer<svg class="enc" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M1 5C20 2 39 6 57 4S86 1 99 3C80 5 66 7 45 6.500S15 8 1 5Z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="txt">
+      <p><b>Tu n’en as pas ?</b></p>
+      <p><span class="n"></span>Installe <b>GnuPG</b> (ou <b>Kleopatra</b> si t’es du genre à aimer les interfaces graphiques qui font semblant d’être simples).</p>
+    </div>
+    <div class="cmd" data-k="install"></div>
+  </div>
+
+  <div class="row">
+    <div class="txt">
+      <p><span class="n"></span>Génère une paire de clés.</p>
+      <label class="cmds-nom" for="champ-nom"><span>ma clé s’appelle</span><input id="champ-nom" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="abyss"></label>
+      <p class="imp" style="margin-top:8px"><strong>Important pour les utilisateurs de Kleopatra et consorts : ne mets pas d’email.</strong> Mets juste un nom. Ce nom deviendra ton pseudo sur Abyss. C’est tout. Pas de trace, pas de lien, pas de « oh tiens, <button type="button" class="cav" id="cav" aria-pressed="false" title="Clique pour lever le caviardage">ton adresse mail</button> a fuité ».</p>
+    </div>
+    <div class="cmd" data-k="gen"></div>
+  </div>
+
+  <div class="row">
+    <p class="txt"><span class="n"></span>Exporte ta clé publique et colle-la dans le champ.</p>
+    <div class="cmd" data-k="exp"></div>
+  </div>
+
+  <p class="txt" style="margin-top:10px"><span class="n"></span>Enfin, maintiens la cire pour t'inscrire</p>
+</section>
+
+<section class="sec" id="fond">
+  <div class="row">
+    <div class="txt">
+      <h2 class="sec-h">Une fois que ta clé est enregistrée, t’es dedans.</h2>
+      <p style="margin-top:6px"><b>Tu existes maintenant sous un pseudo lié à une clé.</b> C’est tout ce qu’on garantit. Le reste, c’est de la magie noire et de la bonne volonté collective.</p>
+      <p class="club">Abyss n’est pas un club de gentlemen.<span>C’est un trou noir avec un clavier.</span></p>
+      <p class="conseq">Comporte-toi en conséquence.</p>
+      <!-- <p class="magique"><a href="#cire">Appuie sur le bouton magique.</a></p> -->
+    </div>
+    <div class="tombe">
+      <div class="dalle" id="dalle">
+        <svg viewBox="0 0 320 400" aria-hidden="true">
+          <path d="M28 392V152C26 68 84 14 160 12c78-1 134 55 132 142v238"/>
+          <path d="M44 392V156C43 80 92 31 160 29c69-1 117 48 116 128v235"/>
+          <path d="M4 393c70-4 236 3 312-1"/>
+          <path d="M160 52v38M146 66h28"/>
+          <path d="M246 104l-9 22 12 17-7 25M237 126l-15 9M62 330l14-20-5-19 11-16M50 381l5-25m8 25 9-33m7 33 1-19m168 19-7-29m16 29 3-37m8 37 9-22"/>
+        </svg>
+        <div class="epi">
+          <small>ci-gît</small>
+          <div class="grade" id="grade">Personne</div>
+          <div class="bloc" id="bloc">la pierre attend une clé</div>
+        </div>
+      </div>
+      <button type="button" class="cire" id="cire" disabled aria-label="Maintenir pour sceller ta tombe">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path class="pate" d="M60 9c12-3 20 6 30 10 12 4 19 13 19 25 1 10 6 19-1 29-6 9-5 21-16 27-9 5-17 13-30 11-11-2-23 2-31-7-7-8-19-11-20-24-1-10-8-20-2-31 5-9 3-21 15-28 10-5 21-15 36-12Z"/>
+          <circle class="tour" pathLength="1" cx="60" cy="60" r="41"/>
+          <path class="mc" d="M60 32v56M42 49h36M50 88h20"/>
+        </svg>
+      </button>
+      <p class="cire-mot" id="cire-mot" aria-live="polite">il manque une clé</p>
+    </div>
+  </div>
+  <div class="pied"></div>
+</section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+/* ───────── commandes à coller dans le terminal ───────── */
+const T={os:/Win/.test(navigator.platform)?'windows':/Mac/.test(navigator.platform)?'macos':'linux',nom:''};
+const ICO_COPIE='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const ICO_FAIT='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+async function copier(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=el('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+function commande(k){
+  const n=T.nom||'abyss',w=T.os==='windows',m=T.os==='macos';
+  if(k==='install')return[w?'winget install GnuPG.Gpg4win':m?'brew install gnupg':'sudo apt update && sudo apt install -y gnupg',
+    w?'Dans PowerShell. Rouvre la fenêtre après.':'Passe cette étape si « gpg --version » répond déjà.'];
+  if(k==='gen')return['gpg --quick-generate-key "'+n+'" ed25519 sign 2y','gpg va te demander une phrase de passe. Prends-la longue.'];
+  return['gpg --armor --export '+n+(m?' | pbcopy':w?' | Set-Clipboard':''),
+    m||w?'Elle part dans ton presse-papier.':'Copie le bloc qui s’affiche, de BEGIN à END.'];
+}
+function rendCmds(){
+  $$('.cmd').forEach(box=>{
+    const [cmd,aide]=commande(box.dataset.k);
+    box.textContent='';
+    const carte=el('div','cmd-carte'),bar=el('div','cmd-bar'),ong=el('div','cmd-os');
+    ong.setAttribute('role','tablist');
+    [['linux','Linux'],['macos','macOS'],['windows','Windows']].forEach(([k,t])=>{
+      const o=el('button','',t);o.type='button';o.setAttribute('role','tab');o.setAttribute('aria-selected',String(T.os===k));
+      o.onclick=()=>{T.os=k;rendCmds()};ong.append(o)});
+    const cp=el('button','cmd-copie');cp.type='button';cp.title='Copier';cp.setAttribute('aria-label','Copier la commande');cp.innerHTML=ICO_COPIE;
+    const pre=el('pre'),code=el('code','',cmd);pre.append(code);
+    cp.onclick=async()=>{
+      if(await copier(cmd)){cp.innerHTML=ICO_FAIT;cp.classList.add('fait');clearTimeout(cp._t);
+        cp._t=setTimeout(()=>{cp.innerHTML=ICO_COPIE;cp.classList.remove('fait')},1600)}
+      else getSelection().selectAllChildren(code)};
+    bar.append(ong,cp);carte.append(bar,pre);box.append(carte);
+    if(aide)box.append(el('p','',aide));
+  });
+}
+
+/* ───────── nom, clé, dalle ───────── */
+const champNom=$('#champ-nom'),champCle=$('#champ-cle');
+const nettoie=v=>v.replace(/[^A-Za-z0-9._@-]/g,'').replace(/^[-.]+/,'');
+champNom.addEventListener('input',()=>{const v=nettoie(champNom.value);if(v!==champNom.value)champNom.value=v;T.nom=v;rendCmds();textes()});
+$('#cav').addEventListener('click',e=>{const b=e.currentTarget,on=!b.classList.contains('vu');b.classList.toggle('vu',on);b.setAttribute('aria-pressed',String(on))});
+$('#b-essai').addEventListener('click',()=>{
+  champCle.value='-----BEGIN PGP PUBLIC KEY BLOCK-----\n\n(clé d’essai, maquette)\n-----END PGP PUBLIC KEY BLOCK-----';
+  if(!T.nom){T.nom='Corbeau';champNom.value='Corbeau';rendCmds()}
+  textes()});
+champCle.addEventListener('input',textes);
+
+/* ───────── la cire : on maintient pour sceller ───────── */
+const cire=$('#cire');
+let t=0,scelle=false,tenu=false,raf=0,last=0;
+const aCle=()=>champCle.value.trim().length>0;
+function peint(){cire.style.setProperty('--t',t.toFixed(3))}
+function textes(){
+  const nom=T.nom||'Personne';
+  $('#grade').textContent=nom;
+  cire.disabled=!aCle();
+  $('#bloc').textContent=scelle?'tombe scellée, clé enregistrée':aCle()?'clé reçue, la pierre attend la cire':'la pierre attend une clé';
+  $('#dalle').classList.toggle('grave',scelle);
+  $('#cire-mot').textContent=scelle?'scellé. Bienvenue dans le trou, '+nom+'.':!aCle()?'il manque une clé':(t>0&&tenu)?'ne lâche pas…':'maintiens la cire';
+}
+function pas(now){
+  const dt=now-last;last=now;
+  t=tenu?Math.min(1,t+dt/1100):Math.max(0,t-dt/500);
+  peint();
+  if(t>=1){scelle=true;tenu=false;raf=0;cire.classList.remove('presse');textes();return}
+  if(tenu||t>0)raf=requestAnimationFrame(pas);else{raf=0}
+  textes();
+}
+function go(){
+  if(cire.disabled||scelle)return;
+  if(reduce){t=1;scelle=true;peint();textes();return}
+  tenu=true;cire.classList.add('presse');
+  if(!raf){last=performance.now();raf=requestAnimationFrame(pas)}
+}
+function stop(){tenu=false;cire.classList.remove('presse')}
+cire.addEventListener('pointerdown',e=>{if(e.button)return;cire.setPointerCapture(e.pointerId);go()});
+['pointerup','pointercancel','lostpointercapture','blur','keyup'].forEach(x=>cire.addEventListener(x,stop));
+cire.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();go()}});
+cire.addEventListener('contextmenu',e=>e.preventDefault());
+
+rendCmds();textes();
+})();
+</script>
+</body>
+</html>

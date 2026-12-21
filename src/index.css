@@ -1,111 +1,240 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./assets/fonts/alegreya-normal-400.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./assets/fonts/alegreya-normal-500.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./assets/fonts/alegreya-normal-700.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./assets/fonts/alegreya-italic-400.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya';
+  src: url('./assets/fonts/alegreya-italic-500.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya SC';
+  src: url('./assets/fonts/alegreya-sc-normal-400.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya SC';
+  src: url('./assets/fonts/alegreya-sc-normal-500.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alegreya SC';
+  src: url('./assets/fonts/alegreya-sc-normal-700.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('./assets/fonts/courier-prime-normal-400.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('./assets/fonts/courier-prime-normal-700.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Old Standard TT';
+  src: url('./assets/fonts/old-standard-tt-normal-400.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: 'Old Standard TT';
+  src: url('./assets/fonts/old-standard-tt-normal-700.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: 'Old Standard TT';
+  src: url('./assets/fonts/old-standard-tt-italic-400.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+:root{
+  --noir:#121318; --eau:#181a21; --os:#ddd5c3; --cendre:#9b978c; --suie:#44464f; --fil:#2a2c34;
+  --sang:#b65a3c; --sang2:#6e3526; --vert:#93a596; --mousse:#6d7d72; --vase:#252831; --ambre:#c9a15b;
+  --pierre:#2b2e37; --pierre2:#21242c; --pierre-hi:#363a45; --pierre-txt:#ddd5c3;
+  --logo:'Old Standard TT','IM Fell English SC',Georgia,serif; --titre:'Old Standard TT','Grenze Gotisch',Georgia,serif; --rare:'Old Standard TT','IM Fell English SC',Georgia,serif;
+  --got:'Old Standard TT','Grenze Gotisch',Georgia,serif; --fell:'Old Standard TT','IM Fell English',Georgia,serif;
+  --vt:'Old Standard TT','Alegreya SC',Georgia,serif; --mono:'Old Standard TT','Alegreya',Georgia,serif; --lit:'Old Standard TT','Courier Prime','Courier New',monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  background: var(--noir);
 }
 
 body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--os);
+  background: var(--noir);
+  font: 16px/1.55 var(--mono);
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3 {
+  font-weight: 400;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 1px solid var(--ambre);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--noir);
+  background: var(--ambre);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--noir);
+  border: 0;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9px;
+  background: var(--suie);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cendre);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+:root[data-theme='jour'] {
+  color-scheme: light;
+  --noir: #e4ddcc;
+  --eau: #ece6d7;
+  --os: #24242a;
+  --cendre: #5f5c55;
+  --suie: #8f897b;
+  --fil: #c9c0ad;
+  --sang: #8f3f29;
+  --sang2: #66301f;
+  --vert: #465a4e;
+  --mousse: #617064;
+  --vase: #d5ccb8;
+  --pierre: #c8c0ae;
+  --pierre2: #bbb3a0;
+  --pierre-hi: #d6cfbf;
+  --pierre-txt: #24242a;
+}
+
+:root[data-theme='jour'] body {
+  background:
+    radial-gradient(ellipse at 50% 0, #ecece1 0, transparent 70%),
+    radial-gradient(ellipse at 0 100%, #c9cec2 0, transparent 55%),
+    var(--noir);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
