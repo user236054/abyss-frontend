@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abyss — Bienvenue</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+SC:wght@400;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#111218;--trait:#2c2f3a;--os:#ddd3bd;--cendre:#bdb7a9;--braise:#b5533a;--sauge:#93a896}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--cendre);font:clamp(16px,1.35vw,21px)/1.55 Alegreya,serif;min-height:100vh;overflow-x:hidden}
+.johan{position:fixed;left:50%;bottom:0;transform:translateX(-50%);height:88vh;aspect-ratio:1;z-index:-1;pointer-events:none;
+ background:url("johan.jpg") center bottom/cover;
+ -webkit-mask-image:linear-gradient(transparent,#000 9%),radial-gradient(ellipse 58% 75% at 50% 55%,#000 55%,transparent 88%);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%),radial-gradient(ellipse 58% 75% at 50% 55%,#000 55%,transparent 88%);mask-composite:intersect}
+.page{min-height:100vh;display:flex;flex-direction:column;padding:12px 20px 20px}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.marque{font:clamp(48px,5vw,72px)/1 "IM Fell English SC",serif;color:var(--os)}
+.slogan{text-shadow:0 1px 3px #000;font-style:italic;font-size:.85em}
+nav{display:flex;gap:26px;margin-top:6px;font-family:"Alegreya SC",serif;font-size:.9em}
+nav a{padding-bottom:3px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--os);border-color:var(--braise)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr);align-items:center;gap:12px;padding-top:20px}
+.col{text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.9)}
+.gauche{grid-column:1}.droite{grid-column:3}
+h1{font-size:clamp(40px,5vw,80px);line-height:1.02;color:var(--os)}
+.sous{font-style:italic;font-size:1.2em;color:var(--os);margin-top:18px}
+strong{color:var(--os)}
+.droite p+p{margin-top:18px}
+.regle{border-left:3px solid var(--braise);padding-left:16px;font-size:1.2em;margin-bottom:22px}
+.regle span{display:block;font:.7em "Alegreya SC",serif;color:#d4765c}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+.btn{font:700 .9em "Alegreya SC",serif;letter-spacing:.06em;color:var(--os);padding:11px 22px;background:rgba(17,18,24,.8);border:1px solid #4a4c57;border-bottom:2px solid var(--braise);text-shadow:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.second{border-bottom-color:#4a4c57}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--sauge);outline-offset:3px}
+@media(max-width:760px){
+ main{grid-template-columns:1fr;gap:28px;padding-top:32px}
+ .gauche,.droite{grid-column:1}
+ .johan{height:80vh;opacity:.3}
+}
+</style>
+</head>
+<body>
+<div class="johan" aria-hidden="true"></div>
+<div class="page">
+  <header>
+    <a class="marque" href="/">HiveQG</a>
+    <span class="slogan">Forum francophone libre, sans modération ni censure.</span>
+  </header>
+  <nav><a href="/veillee">La Veillée</a><a href="/obole">L'Obole</a></nav>
+
+  <main>
+    <div class="col gauche">
+      <h1>Bienvenue sur Abyss.</h1>
+      <p class="sous">Le forum où on te promet l'anonymat total… et où on te regarde de travers si tu oses y croire à 100%.</p>
+      <div class="actions">
+        <a class="btn" href="/senterrer">S'enterrer</a>
+        <a class="btn second" href="/obole">Déjà une clé ? L'Obole</a>
+      </div>
+    </div>
+    <div class="col droite">
+      <p class="regle"><span>L'unique règle</span>Tu es le/la bienvenu·e ici à <strong>une seule condition : pas de contenu pédocriminel</strong> (lien, photo, topics…).</p>
+      <p><strong>Tout le reste ? Libre.</strong> Absolument libre tant que tu respectes cette unique règle.</p>
+      <p>Tu veux raconter ta vie, ta haine, tes théories foireuses, tes plans de domination mondiale ou juste insulter le système ? Vas-y.</p>
+    </div>
+  </main>
+</div>
+</body>
+</html>
