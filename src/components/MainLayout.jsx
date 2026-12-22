@@ -9,7 +9,7 @@ const navigation = [
   ['/inhumer', 'inhumer'],
   ['/sceller', 's’enterrer'],
   ['/obole', 'l’obole'],
-  ['/puits', 'le puits'],
+  // ['/puits', 'le puits'],
   ['/sceau', 'ton âme'],
   ['/lexique', 'lexique'],
 ];
