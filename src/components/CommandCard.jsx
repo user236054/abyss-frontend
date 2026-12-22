@@ -37,18 +37,18 @@ export function commandFor(system, name, kind, challenge = '') {
 function helpFor(system, kind) {
   if (kind === 'install') {
     return system === 'windows'
-      ? 'Dans PowerShell. Rouvre la fenêtre après.'
-      : 'Passe cette étape si « gpg --version » répond déjà.';
+      // ? 'Dans PowerShell. Rouvre la fenêtre après.'
+      // : 'Passe cette étape si « gpg --version » répond déjà.';
   }
-  if (kind === 'generate') return 'gpg va te demander une phrase de passe. Prends-la longue.';
+  // if (kind === 'generate') return 'gpg va te demander une phrase de passe. Prends-la longue.';
   if (kind === 'sign') {
     return system === 'macos'
-      ? 'La signature arrive dans ton presse-papier. Colle-la dans « La pièce scellée ».'
-      : 'Colle tout ce qui s’affiche dans « La pièce scellée ».';
+      // ? 'La signature arrive dans ton presse-papier. Colle-la dans « La pièce scellée ».'
+      // : 'Colle tout ce qui s’affiche dans « La pièce scellée ».';
   }
   return system === 'linux'
-    ? 'Copie le bloc qui s’affiche, de BEGIN à END.'
-    : 'Elle part dans ton presse-papier.';
+    // ? 'Copie le bloc qui s’affiche, de BEGIN à END.'
+    // : 'Elle part dans ton presse-papier.';
 }
 
 function CopyIcon({ done }) {

@@ -25,30 +25,27 @@ export default function KeyRegistrationForm({ publicKey, setPublicKey, pending, 
         submit();
       }}
     >
-      <label className="sr-only" htmlFor="public-key">Clé publique OpenPGP</label>
+      {/* <label className="field-label" htmlFor="public-key">ta clé publique</label> */}
       <textarea
         id="public-key"
         required
         maxLength={2048}
         spellCheck="false"
         autoComplete="off"
+        aria-describedby="public-key-note"
+        disabled={pending}
         value={publicKey}
         onChange={(event) => setPublicKey(event.target.value)}
-        placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----"
+        placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----
+        
+mDMEaTCIPRYJKwYBBAHaRw8BAQdAtZddbARTJ+UVmwd6RmyiUmPXRitPKJQMAPRQsNI6ZFG0BGxhaW6ImQQTFgoAQRYhBNCc+2WR6jZypgRYjkHoGYAl7nuzBQJpMIg9H1A5opdcL/7SjixaDK8TDA===Y4wL
+
+-----END PGP PUBLIC KEY BLOCK-----"
       />
-      <p className="field-note">
-        L’autre moitié reste chez toi. Si tu la perds, personne ne pourra te déterrer.
-      </p>
+      <span className="sr-only" id="public-key-note">
+        Seule la clé publique part au serveur. Ne colle jamais ta clé privée ici.
+      </span>
       {error && <ErrorMessage>{error}</ErrorMessage>}
-      <div className="demo-lien">
-        <button
-          className="btn f registration-submit"
-          type="submit"
-          disabled={pending}
-        >
-          je veux juste essayer
-        </button>
-      </div>
     </form>
   );
 }

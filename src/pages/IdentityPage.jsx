@@ -124,10 +124,10 @@ export default function IdentityPage() {
               <h2>{user?.pseudo || 'Identité sans pseudo'}</h2>
             </div>
             <dl className="identity-details">
-              <div><dt>identifiant</dt><dd>{user?.id || 'indisponible'}</dd></div>
+              <div><dt>id</dt><dd>{user?.id || 'indisponible'}</dd></div>
               <div><dt>empreinte</dt><dd>{fingerprint(user?.fingerprint)}</dd></div>
-              <div><dt>clé privée</dt><dd>jamais transmise ni conservée par HiveQG</dd></div>
-              <div><dt>courriel · mot de passe</dt><dd>non utilisés</dd></div>
+              {/* <div><dt>clé privée</dt><dd>jamais transmise ni conservée par HiveQG</dd></div> */}
+              {/* <div><dt>courriel · mot de passe</dt><dd>non utilisés</dd></div> */}
               {user?.fingerprint_end_date && (
                 <div><dt>expiration de la clé</dt><dd>{new Date(user.fingerprint_end_date).toLocaleDateString('fr-FR')}</dd></div>
               )}

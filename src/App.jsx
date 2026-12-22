@@ -9,7 +9,7 @@ import IdentityPage from './pages/IdentityPage.jsx';
 import LexiconPage from './pages/LexiconPage.jsx';
 import RegistrationPage from './pages/RegistrationPage.jsx';
 import WelcomePage from './pages/WelcomePage.jsx';
-import WellPage from './pages/WellPage.jsx';
+// import WellPage from './pages/WellPage.jsx';
 
 export default function App() {
   return (
@@ -21,7 +21,7 @@ export default function App() {
             <Route path="/veillee" element={<BoardPage />} />
             <Route path="/obole" element={<AuthenticationPage />} />
             <Route path="/sceller" element={<RegistrationPage />} />
-            <Route path="/puits" element={<WellPage />} />
+            {/* <Route path="/puits" element={<WellPage />} /> */}
             <Route path="/lexique" element={<LexiconPage />} />
             <Route element={<ProtectedRoute />}>
               <Route path="/inhumer" element={<ComposeTopicPage />} />
