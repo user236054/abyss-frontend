@@ -21,7 +21,7 @@ L’interface reprend la composition desktop des maquettes et adapte les colonne
 │   │   └── img/                Image d’arrière-plan de bienvenue
 │   ├── components/
 │   │   ├── BoatCanvas.jsx
-│   │   ├── CommandGuide.jsx
+│   │   ├── CommandCard.jsx
 │   │   ├── HoldButton.jsx
 │   │   ├── Icons.jsx
 │   │   ├── KeyRegistrationForm.jsx
@@ -93,10 +93,10 @@ En développement, l’API doit être accessible à cette adresse et autoriser l
 
 | URL | Page | Fonctionnement |
 | --- | --- | --- |
-| `/` | Bienvenue | Présente les règles et le flux d’inscription. Le formulaire de clé publique est utilisable directement sur la page ; après confirmation de création par l’API, il redirige vers `/obole`. |
+| `/` | Bienvenue | Présente Abyss et sa règle principale, puis propose les liens « S'enterrer » et « Déjà une clé ? L'Obole ». |
 | `/veillee` | Veillée | Charge les sujets et les réponses réels, permet de rechercher, filtrer les pierres gardées dans l’onglet et d’ouvrir un sujet. |
 | `/inhumer` | Inhumation | Formulaire authentifié de création d’un sujet. |
-| `/sceller` | Inscription | Valide une clé publique OpenPGP dans le navigateur, puis l’envoie à l’API. Après confirmation de création, la page redirige vers `/obole` avec un bref message de succès. |
+| `/sceller` | Inscription | Guide l’inscription en quatre étapes : installer GnuPG/Kleopatra, générer une paire, exporter et coller la clé publique, puis maintenir la cire. Après confirmation de création, la page redirige vers `/obole` avec un bref message de succès. |
 | `/obole` | Connexion | Tire un défi, affiche une commande GnuPG à lancer dans le terminal, puis transmet à l’API le bloc complet signé collé par la personne. |
 | `/puits` | Puits | Murmures éphémères en mémoire de l’onglet et outil local de chiffrement d’urne. |
 | `/sceau` | Identité | Affiche l’identité, propose de créer un profil et affiche les membres renvoyés par l’API. |
@@ -114,8 +114,7 @@ Les composants d’interface sont dans `src/components/`. Les composants visuels
 | `ProtectedRoute` | Aucune | Attend la restauration de session, puis rend ses routes enfants ou redirige vers la connexion. |
 | `StatusMessage` | `LoadingMessage({ children })`, `ErrorMessage({ children, onRetry? })`, `EmptyMessage({ children, className? })` | Messages cohérents d’attente, d’erreur réessayable et de liste vide. |
 | `HoldButton` | `disabled`, `onComplete`, `children`, `label` | Demande un appui maintenu avant de lancer une action, avec prise en charge du clavier et des préférences de mouvement réduit. |
-| `KeyRegistrationForm` | Aucune | Soumet la clé publique du formulaire ; la validation, l’appel API et la redirection après confirmation sont gérés par `useKeyRegistration`. |
-| `CommandGuide` | Aucune | Génère des commandes GnuPG adaptées à Linux, macOS ou Windows ; les commandes peuvent être copiées. |
+| `KeyRegistrationForm` | `publicKey`, `setPublicKey`, `pending`, `error`, `result`, `submit` | Affiche le champ de clé publique et les erreurs; transmet le contenu à `useKeyRegistration` lorsque la cire est maintenue. |
 | `CommandCard` | `kind`, `system`, `onSystemChange`, `name`, `challenge?` | Affiche une commande GnuPG adaptée au système sélectionné. En mode `sign`, elle incorpore le défi courant et le nom de clé saisi ; le bouton copie la commande. |
 | `BoatCanvas` | `progress` (nombre de 0 à 1) | Dessine et anime la barque et le passeur dans un canvas. |
 | `Raven` | `enabled` | Dessine le corbeau, le fait se poser sur une pierre visible (ou sur la navigation si la liste est vide), puis le déplace entre les éléments visibles. Gère ses réactions et son interaction de glisser-déposer. |
@@ -127,8 +126,8 @@ Les composants d’interface sont dans `src/components/`. Les composants visuels
 
 | Fichier | Responsabilité et données |
 | --- | --- |
-| `WelcomePage.jsx` | Page d’accueil indépendante du cadre de navigation. Présente les règles, l’inscription, les commandes de génération de clé et des liens vers la veillée et le lexique. |
-| `RegistrationPage.jsx` | Page d’inscription complémentaire : réutilise `KeyRegistrationForm` et `CommandGuide`. |
+| `WelcomePage.jsx` | Page d’accueil indépendante du cadre de navigation. Présente Abyss et ses règles, puis oriente vers l’inscription ou la connexion; ne contient pas de formulaire ni de commandes. |
+| `RegistrationPage.jsx` | Guide l’inscription en quatre étapes, affiche les commandes `CommandCard`, le champ de clé publique et la cire `WaxSeal`. |
 | `AuthenticationPage.jsx` | Gère le défi et son compte à rebours, le nom de clé, la commande GnuPG et le collage du bloc signé. Le navigateur ne demande ni ne lit de clé privée ou de phrase de passe. |
 | `BoardPage.jsx` | Charge sujets et réponses, regroupe les sujets selon leur dernière activité, filtre par recherche et ouvre `TopicDrawer`. Les pierres gardées sont enregistrées localement dans le navigateur. |
 | `ComposeTopicPage.jsx` | Valide et envoie un sujet avec l’utilisateur connecté. L’étiquette d’anonymat et le contenu suivent le contrat Laravel. |
