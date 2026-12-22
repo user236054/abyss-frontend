@@ -502,7 +502,7 @@ main.page {
 .main-site input:not([type='checkbox']),
 .main-site textarea,
 .main-site select {
-  padding: 11px 14px;
+  padding: 11px 34px;
   border: 0;
   border-radius: 8px;
   color: var(--os);

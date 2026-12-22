@@ -1,119 +1,214 @@
+.wp,
+.wp *,
+.wp *::before,
+.wp *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 .wp {
+  --fond: #111218;
+  --trait: #2c2f3a;
+  --os: #ddd3bd;
+  --cendre: #bdb7a9;
+  --braise: #b5533a;
+  --sauge: #93a896;
   position: relative;
+  isolation: isolate;
+  width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  isolation: isolate;
+  background: var(--fond);
   color: var(--cendre);
-  font: 18px/1.55 'Alegreya', Georgia, serif;
+  font: clamp(16px, 1.35vw, 21px) / 1.55 Alegreya, serif;
 }
 
-.wp *, .wp *::before, .wp *::after { box-sizing: border-box; margin: 0; padding: 0; }
-.wp h1, .wp h2, .wp h3, .wp p { font-weight: 400; }
-.wp a { color: inherit; text-decoration: none; }
-.wp :focus-visible { outline: 1px solid var(--vert); outline-offset: 3px; }
-.wp b, .wp strong { font-weight: 700; color: var(--os); }
-
-.wp .bg { position: fixed; inset: 0; z-index: -2; background: #0a0b0e; overflow: hidden; }
-.wp .bg img {
-  position: absolute; left: 50%; top: 50%;
-  width: min(80vw, 76vh); aspect-ratio: 1 / 1; object-fit: contain;
-  transform: translate(-50%, -50%);
-  opacity: 0.5; filter: saturate(0.8) contrast(1.05);
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
-}
-.wp .bg::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, #0a0b0e99 0, #0a0b0e66 40%, #0a0b0eaa 100%);
-}
-.wp .grain {
-  position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0.03;
-  background-image: radial-gradient(var(--os) 0.6px, transparent 0);
-  background-size: 19px 23px;
+.wp .johan {
+  position: fixed;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  height: 88vh;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: url('../assets/img/johan.jpg') center bottom / cover;
+  -webkit-mask-image:
+    linear-gradient(transparent, #000 9%),
+    radial-gradient(ellipse 58% 75% at 50% 55%, #000 55%, transparent 88%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(transparent, #000 9%),
+    radial-gradient(ellipse 58% 75% at 50% 55%, #000 55%, transparent 88%);
+  mask-composite: intersect;
 }
 
-.wp .in { max-width: 1380px; margin: 0 auto; padding: 0 22px; text-shadow: 0 1px 8px #000d; }
+.wp a {
+  color: inherit;
+  text-decoration: none;
+}
 
-.wp .hd { padding-top: 16px; }
-.wp .marque { display: flex; align-items: flex-end; gap: 4px 16px; flex-wrap: wrap; }
-.wp .logo {
-  display: inline-block;
+.wp .welcome-page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 12px 20px 20px;
+}
+
+.wp .welcome-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.wp .marque {
   color: var(--os);
-  font: clamp(48px, 8vw, 76px)/0.95 var(--logo);
-  letter-spacing: 0.06em;
+  font: clamp(48px, 5vw, 72px) / 1 'IM Fell English SC', serif;
 }
-.wp .devise { font: italic 14px/1.3 'Alegreya', Georgia, serif; color: var(--cendre); padding-bottom: 2px; }
-.wp .nav { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; font: 15px 'Alegreya SC', 'Alegreya', Georgia, serif; letter-spacing: 0.02em; }
-.wp .nav a { position: relative; display: inline-block; padding-bottom: 6px; color: var(--cendre); transition: color 0.3s; }
-.wp .nav a:hover, .wp .nav a.on { color: var(--os); }
 
-.wp .hero { padding: 22px 0 0; }
-.wp .hero h1 { font: 700 32px/1.1 'Alegreya', Georgia, serif; color: var(--os); }
-.wp .chapo { margin-top: 6px; font: italic 16px/1.4 'Alegreya', Georgia, serif; color: var(--os); max-width: 640px; }
-
-.wp .sec { padding: 20px 0 4px; }
-.wp .row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px 26px; align-items: start; margin-top: 10px; }
-.wp .row > * { min-width: 0; }
-.wp .txt p + p { margin-top: 8px; }
-
-.wp .plaque {
-  position: relative; width: 200px; margin-left: auto; text-align: center; padding: 56px 16px 26px;
-  background: repeating-linear-gradient(118deg, transparent 0 6px, #0000000b 6px 7px),
-    linear-gradient(180deg, var(--pierre-hi) 0, var(--pierre) 34%, var(--pierre2) 100%);
-  border: 1px solid var(--suie); border-radius: 100px 100px 4px 4px / 76px 76px 4px 4px;
-  box-shadow: inset 0 0 0 7px #2b2e37, inset 0 0 0 8px #44464f;
+.wp .slogan {
+  font-size: 0.85em;
+  font-style: italic;
+  text-shadow: 0 1px 3px #000;
 }
-.wp .pl-k { font: italic 13px 'Alegreya', Georgia, serif; color: var(--cendre); }
-.wp .pl-big { font: 700 21px/1.1 'Alegreya', Georgia, serif; color: var(--os); margin: 4px 0 6px; }
-.wp .pl-sub { font: 13px 'Alegreya SC', 'Alegreya', Georgia, serif; letter-spacing: 0.05em; color: var(--cendre); }
-.wp .sceau-fin {
-  position: absolute; right: -10px; bottom: -10px; transform: rotate(7deg);
-  border: 2px double var(--sang); color: var(--sang); background: #121318dd; padding: 2px 8px 0;
-  font: 500 12px/1.1 'Alegreya SC', 'Alegreya', Georgia, serif; letter-spacing: 0.08em; text-transform: uppercase;
+
+.wp .welcome-nav {
+  display: flex;
+  gap: 26px;
+  margin-top: 6px;
+  font-family: 'Alegreya SC', serif;
+  font-size: 0.9em;
+}
+
+.wp .welcome-nav a {
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.wp .welcome-nav a:hover {
+  border-color: var(--braise);
+  color: var(--os);
+}
+
+.wp .welcome-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.wp .welcome-col {
+  text-shadow: 0 1px 3px #000, 0 0 14px rgb(0 0 0 / 90%);
+}
+
+.wp .welcome-gauche {
+  grid-column: 1;
+}
+
+.wp .welcome-droite {
+  grid-column: 3;
+}
+
+.wp .welcome-main h1 {
+  color: var(--os);
+  font-size: clamp(40px, 5vw, 80px);
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.wp .welcome-sous {
+  margin-top: 18px;
+  color: var(--os);
+  font-size: 1.2em;
+  font-style: italic;
+}
+
+.wp strong {
+  color: var(--os);
+  font-weight: 700;
+}
+
+.wp .welcome-droite p + p {
+  margin-top: 18px;
+}
+
+.wp .welcome-regle {
+  margin-bottom: 22px;
+  padding-left: 16px;
+  /* border-left: 3px solid var(--braise); */
+  font-size: 1.2em;
+}
+
+.wp .welcome-regle span {
+  display: block;
+  color: #d4765c;
+  font: 0.7em 'Alegreya SC', serif;
 }
 
 .wp .welcome-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-  margin: 28px 0 48px;
-  padding-top: 18px;
-  border-top: 1px solid var(--fil);
+  gap: 16px;
+  margin-top: 30px;
 }
-.wp .welcome-primary {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 22px;
-  border: 1px solid var(--sang);
-  border-radius: 4px;
-  color: var(--os);
-  background: var(--sang2);
-  font: 700 17px 'Alegreya SC', 'Alegreya', Georgia, serif;
-  letter-spacing: 0.04em;
-  transition: background 0.25s, color 0.25s;
-}
-.wp .welcome-primary:hover { color: var(--os); background: var(--sang); }
-.wp .welcome-secondary {
+
+.wp .btn {
   display: inline-block;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--suie);
-  color: var(--cendre);
-  font: 500 15px 'Alegreya SC', 'Alegreya', Georgia, serif;
-  transition: color 0.25s, border-color 0.25s;
+  padding: 11px 22px;
+  transform: none;
+  border: 1px solid #4a4c57;
+  border-bottom: 2px solid var(--braise);
+  border-radius: 0;
+  background: rgb(17 18 24 / 80%);
+  color: var(--os);
+  font: 700 0.9em 'Alegreya SC', serif;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-shadow: none;
+  transition: transform 0.2s;
 }
-.wp .welcome-secondary:hover { color: var(--os); border-color: var(--sang); }
+
+.wp .btn::after {
+  display: none;
+  content: none;
+}
+
+.wp .btn:hover {
+  transform: translateY(-2px);
+  background: rgb(17 18 24 / 80%);
+  color: var(--os);
+}
+
+.wp .btn.second {
+  border-bottom-color: #4a4c57;
+}
+
+.wp .btn:focus-visible,
+.wp .welcome-nav a:focus-visible {
+  outline: 2px solid var(--sauge);
+  outline-offset: 3px;
+}
 
 @media (max-width: 760px) {
-  .wp .in { padding: 0 16px; }
-  .wp .row { grid-template-columns: 1fr; }
-  .wp .plaque { margin: 6px auto 0; }
-  .wp .hero h1 { font-size: 28px; }
-  .wp .logo { font-size: 52px; }
-}
+  .wp .welcome-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 32px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .wp *, .wp *::after, .wp *::before { animation: none !important; transition: none !important; }
+  .wp .welcome-gauche,
+  .wp .welcome-droite {
+    grid-column: 1;
+  }
+
+  .wp .johan {
+    height: 80vh;
+    opacity: 0.3;
+  }
 }
