@@ -12,8 +12,8 @@ export function detectSystem() {
   return 'linux';
 }
 
-export function commandFor(system, name, kind) {
-  const accountName = name.trim() || 'abyss';
+export function commandFor(system, name, kind, challenge = '') {
+  const accountName = name.trim() || (kind === 'sign' ? 'charnier' : 'abyss');
   if (kind === 'install') {
     if (system === 'windows') return 'winget install GnuPG.Gpg4win';
     if (system === 'macos') return 'brew install gnupg';
@@ -21,6 +21,12 @@ export function commandFor(system, name, kind) {
   }
   if (kind === 'generate') {
     return `gpg --quick-generate-key "${accountName}" ed25519 sign 2y`;
+  }
+  if (kind === 'sign') {
+    const command = system === 'windows'
+      ? `'${challenge}' | gpg --local-user ${accountName} --clearsign`
+      : `printf '%s\\n' '${challenge}' | gpg --local-user ${accountName} --clearsign`;
+    return system === 'macos' ? `${command} | pbcopy` : command;
   }
   const exportCommand = `gpg --armor --export "${accountName}"`;
   if (system === 'windows') return `${exportCommand} | Set-Clipboard`;
@@ -35,6 +41,11 @@ function helpFor(system, kind) {
       : 'Passe cette étape si « gpg --version » répond déjà.';
   }
   if (kind === 'generate') return 'gpg va te demander une phrase de passe. Prends-la longue.';
+  if (kind === 'sign') {
+    return system === 'macos'
+      ? 'La signature arrive dans ton presse-papier. Colle-la dans « La pièce scellée ».'
+      : 'Colle tout ce qui s’affiche dans « La pièce scellée ».';
+  }
   return system === 'linux'
     ? 'Copie le bloc qui s’affiche, de BEGIN à END.'
     : 'Elle part dans ton presse-papier.';
@@ -64,11 +75,11 @@ function CopyIcon({ done }) {
 }
 
 /** Une carte de commande : onglets Linux / macOS / Windows, la commande, un bouton copier et une aide. */
-export default function CommandCard({ kind, system, onSystemChange, name }) {
+export default function CommandCard({ kind, system, onSystemChange, name, challenge = '' }) {
   const [copied, setCopied] = useState(false);
   const codeRef = useRef(null);
   const timerRef = useRef(0);
-  const command = commandFor(system, name, kind);
+  const command = commandFor(system, name, kind, challenge);
 
   async function copy() {
     try {
@@ -83,7 +94,8 @@ export default function CommandCard({ kind, system, onSystemChange, name }) {
   }
 
   return (
-    <div className="cmd">
+    <div className={`cmd ${kind === 'sign' ? 'signing-command' : ''}`}>
+      {kind === 'sign' && <h4>Signe la pièce</h4>}
       <div className="cmd-carte">
         <div className="cmd-bar">
           <div className="cmd-os" role="tablist" aria-label="Système d’exploitation">
