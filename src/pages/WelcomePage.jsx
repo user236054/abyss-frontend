@@ -30,7 +30,7 @@ export default function WelcomePage() {
 
   let epitaph = 'la pierre attend une clé';
   if (sealed) epitaph = 'tombe scellée, clé enregistrée';
-  else if (hasKey) epitaph = 'clé reçue, la pierre attend la cire';
+  else if (hasKey) epitaph = '';
 
   let caption = 'maintiens la cire';
   if (sealed) caption = `scellé. Bienvenue dans le trou, ${nickname}.`;
@@ -52,24 +52,23 @@ export default function WelcomePage() {
           <div className="marque">
             <Link className="logo" to="/">HiveQG</Link>
             <div className="devise">
-              Forum francophone libre, sans modération ni censure. Anonymat garanti*
+              Forum francophone libre, sans modération ni censure.
             </div>
           </div>
           <nav className="nav" aria-label="Principal">
-            <a className="on" href="#haut">bienvenue<Underline /></a>
-            <a href="#inscription">s’enterrer</a>
+            {/* <a className="on" href="#haut">bienvenue<Underline /></a> */}
             <Link to="/veillee">la veillée</Link>
-            <Link to="/lexique">lexique</Link>
+            <a href="/sceller">s’enterrer</a>
+            <Link to="/obole">l'obole</Link>
           </nav>
         </header>
 
         <section className="hero" id="haut">
           <h1>Bienvenue sur Abyss.</h1>
           <p className="chapo">
-            Le forum où on te promet l’anonymat total… et où on te regarde de travers si tu oses y croire à{' '}
-            <span className="circ">
-              100 %
-              <svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true">
+            Le forum où on te promet l’anonymat total… et où on te regarde de travers si tu oses y croire à 100%
+            {/* <span className="circ"> */}
+              {/* <svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   d="M8 27C4 11 38 3 68 5S118 13 113 30 82 47 48 44 10 41 8 27Z"
                   fill="none"
@@ -78,8 +77,8 @@ export default function WelcomePage() {
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
                 />
-              </svg>
-            </span>
+              </svg> */}
+            {/* </span> */}
             .
           </p>
         </section>
@@ -89,7 +88,7 @@ export default function WelcomePage() {
             <div className="txt">
               <p>
                 Tu es le/la bienvenu·e ici à <b>une seule condition : pas de contenu PD</b> (lien, photo,
-                topics…). Ici, non. Jamais. C’est la règle n° 1.
+                topics…).
               </p>
               <p>
                 <b>Tout le reste ? Libre.</b> Absolument libre tant que tu respectes cette unique règle. Tu
@@ -98,10 +97,10 @@ export default function WelcomePage() {
               </p>
             </div>
             <div className="plaque">
-              <div className="pl-k">une seule condition</div>
+              <div className="pl-k"></div>
               <div className="pl-big">Pas de contenu PD</div>
               <div className="pl-sub">(lien, photo, topics…)</div>
-              <div className="sceau-fin">règle n° 1</div>
+              <div className="sceau-fin">l'Unique règle</div>
             </div>
           </div>
         </section>
@@ -138,13 +137,20 @@ export default function WelcomePage() {
                 aria-describedby="note-cle-privee"
                 value={publicKey}
                 onChange={(event) => setPublicKey(event.target.value)}
-                placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----"
+                placeholder="-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEaTCIPRYJKwYBBAHaRw8BAQdAtZddbARTJ+UVmwd6RmyiUmPXRitPKJQMAPRQ
+sNI6ZFG0BGxhaW6ImQQTFgoAQRYhBNCc+2WR6jZypgRYjkHoGYAl7nuzBQJpMIg9
+0ZAk6hFyg0rSH6RHfpvMNTfrpwwD0qLEq8JdWHegAP0TaDThhdV1ZQnxiJ
+H1A5opdcL/7SjixaDK8TDA===Y4wL
+
+-----END PGP PUBLIC KEY BLOCK-----"
               />
               <span className="sr-only" id="note-cle-privee">
                 Seule la clé publique part au serveur. Ne colle jamais ta clé privée ici.
               </span>
               <button className="btn" type="submit" disabled={pending || sealed}>
-                je veux juste essayer
+                {/* je veux juste essayer */}
                 <Underline />
               </button>
             </div>
@@ -183,8 +189,7 @@ export default function WelcomePage() {
                 <strong>
                   Important pour les utilisateurs de Kleopatra et consorts : ne mets pas d’email.
                 </strong>{' '}
-                Mets juste un nom. Ce nom deviendra ton pseudo sur Abyss. C’est tout. Pas de trace, pas de
-                lien, pas de « oh tiens,{' '}
+                Mets juste un nom. Ce nom deviendra ton pseudo sur Abyss.
                 <button
                   type="button"
                   className={`cav ${revealed ? 'vu' : ''}`}
@@ -192,9 +197,7 @@ export default function WelcomePage() {
                   title="Clique pour lever le caviardage"
                   onClick={() => setRevealed((value) => !value)}
                 >
-                  ton adresse mail
-                </button>{' '}
-                a fuité ».
+                </button>
               </p>
             </div>
             <CommandCard kind="generate" {...cmd} />
@@ -249,7 +252,7 @@ export default function WelcomePage() {
               {error && <p className="cire-err" role="alert">{error}</p>}
               {sealed && (
                 <div className="cire-fin">
-                  <code>{result.fingerprint}</code>
+                  {/* <code>{result.fingerprint}</code> */}
                   <Link to="/obole">se connecter par signature<Underline /></Link>
                 </div>
               )}

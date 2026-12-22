@@ -93,16 +93,16 @@ En développement, l’API doit être accessible à cette adresse et autoriser l
 
 | URL | Page | Fonctionnement |
 | --- | --- | --- |
-| `/` | Bienvenue | Présente les règles et le flux d’inscription. Le formulaire de clé publique est utilisable directement sur la page. |
+| `/` | Bienvenue | Présente les règles et le flux d’inscription. Le formulaire de clé publique est utilisable directement sur la page ; après confirmation de création par l’API, il redirige vers `/obole`. |
 | `/veillee` | Veillée | Charge les sujets et les réponses réels, permet de rechercher, filtrer les pierres gardées dans l’onglet et d’ouvrir un sujet. |
 | `/inhumer` | Inhumation | Formulaire authentifié de création d’un sujet. |
-| `/sceller` | Inscription | Valide une clé publique OpenPGP dans le navigateur, puis l’envoie à l’API. |
+| `/sceller` | Inscription | Valide une clé publique OpenPGP dans le navigateur, puis l’envoie à l’API. Après confirmation de création, la page redirige vers `/obole` avec un bref message de succès. |
 | `/obole` | Connexion | Tire un défi, affiche une commande GnuPG à lancer dans le terminal, puis transmet à l’API le bloc complet signé collé par la personne. |
 | `/puits` | Puits | Murmures éphémères en mémoire de l’onglet et outil local de chiffrement d’urne. |
 | `/sceau` | Identité | Affiche l’identité, propose de créer un profil et affiche les membres renvoyés par l’API. |
 | `/lexique` | Lexique | Glossaire français filtrable, sans données de membre inventées. |
 
-`/inhumer` et `/sceau` sont protégées. Sans session en mémoire, l’utilisateur est redirigé vers `/obole` ; après connexion, il revient à la page demandée. Le rechargement du navigateur efface la session et nécessite une nouvelle signature.
+`/inhumer` et `/sceau` sont protégées. Sans session, l’utilisateur est redirigé vers `/obole`. Après validation de la signature par l’API, le token Bearer est vérifié sur `/user`, enregistré dans le stockage local du navigateur, puis l’utilisateur est redirigé vers `/veillee`. Au rechargement, le token enregistré est revérifié auprès de `/user`. Un utilisateur dont la session est déjà reconnue est redirigé de `/obole` vers `/veillee`.
 
 ## Composants
 
@@ -111,10 +111,10 @@ Les composants d’interface sont dans `src/components/`. Les composants visuels
 | Composant | Props | Rôle |
 | --- | --- | --- |
 | `MainLayout` | Aucune | Cadre des pages du forum : navigation, thème, contrôles clavier, corbeau, éclair, son ambiant synthétisé localement et illustration de bas de page. Le halo qui suivait le pointeur a été supprimé globalement ; le grain décoratif reste désactivé sur `/veillee`. |
-| `ProtectedRoute` | Aucune | Vérifie la session en mémoire et rend ses routes enfants ou redirige vers la connexion. |
+| `ProtectedRoute` | Aucune | Attend la restauration de session, puis rend ses routes enfants ou redirige vers la connexion. |
 | `StatusMessage` | `LoadingMessage({ children })`, `ErrorMessage({ children, onRetry? })`, `EmptyMessage({ children, className? })` | Messages cohérents d’attente, d’erreur réessayable et de liste vide. |
 | `HoldButton` | `disabled`, `onComplete`, `children`, `label` | Demande un appui maintenu avant de lancer une action, avec prise en charge du clavier et des préférences de mouvement réduit. |
-| `KeyRegistrationForm` | Aucune | Soumet la clé publique du formulaire : le composant la valide dans le navigateur, appelle l’inscription API, puis propose d’aller à la connexion. |
+| `KeyRegistrationForm` | Aucune | Soumet la clé publique du formulaire ; la validation, l’appel API et la redirection après confirmation sont gérés par `useKeyRegistration`. |
 | `CommandGuide` | Aucune | Génère des commandes GnuPG adaptées à Linux, macOS ou Windows ; les commandes peuvent être copiées. |
 | `CommandCard` | `kind`, `system`, `onSystemChange`, `name`, `challenge?` | Affiche une commande GnuPG adaptée au système sélectionné. En mode `sign`, elle incorpore le défi courant et le nom de clé saisi ; le bouton copie la commande. |
 | `BoatCanvas` | `progress` (nombre de 0 à 1) | Dessine et anime la barque et le passeur dans un canvas. |
@@ -144,9 +144,10 @@ Les composants d’interface sont dans `src/components/`. Les composants visuels
 | `src/main.jsx` | Point d’entrée React ; importe les feuilles de style et monte l’application. |
 | `src/index.css` | Polices locales, variables de couleur, styles globaux et préférence de mouvement réduit. |
 | `src/App.css` | Mise en page, styles des composants, animations et breakpoints PC/tablette. |
-| `src/contexts/AuthContext.jsx` | Garde le token et l’utilisateur en mémoire, vérifie la session et demande la déconnexion à l’API. |
+| `src/contexts/AuthContext.jsx` | Garde le token et l’utilisateur en mémoire, persiste le token Bearer après vérification, restaure la session au rechargement et demande la déconnexion à l’API. |
 | `src/contexts/authContext.js` | Définit le contexte partagé par le provider et le hook. |
 | `src/hooks/useAuth.js` | Hook d’accès au contexte d’authentification ; signale une erreur s’il est appelé hors provider. |
+| `src/hooks/useKeyRegistration.js` | Valide la clé publique, appelle l’API, affiche les erreurs sans quitter la page et ne redirige vers `/obole` qu’après une réponse de création confirmée. |
 | `src/services/apiClient.js` | Centralise l’URL, les en-têtes JSON, le Bearer token, l’analyse des réponses et les erreurs HTTP. |
 | `src/services/authApi.js` | Routes d’inscription et de session, lecture de clé publique et envoi de `{ challenge_id, signed_message }`. |
 | `src/services/forumApi.js` | Routes de sujets, réponses, profils et utilisateurs ; construit leurs payloads Laravel. |
@@ -189,7 +190,7 @@ Les routes API ne couvrent pas les murmures, les offrandes et les pactes. Les of
 3. La personne choisit le nom de sa clé et lance dans son terminal la commande affichée, qui utilise `gpg --clearsign`. La clé privée reste dans son trousseau GnuPG local. Le navigateur ne la demande, ne la lit, ne la signe et ne la stocke jamais.
 4. La personne colle l’intégralité du bloc `BEGIN PGP SIGNED MESSAGE` à `END PGP SIGNATURE` dans « La pièce scellée ». Le navigateur envoie uniquement `{ challenge_id, signed_message }` à `POST /login`.
 5. Laravel extrait l’empreinte annoncée par la signature pour retrouver le compte, importe uniquement la clé publique déjà enregistrée dans un répertoire GnuPG temporaire, puis demande à GnuPG de vérifier cryptographiquement la signature et son contenu par rapport au défi en cache. Un défi manquant/expiré ou une signature invalide ne crée pas de session.
-6. Après vérification, l’API retourne un token. Le client le garde uniquement dans le contexte React et demande le compte à `GET /user`. Le token est placé dans l’en-tête `Authorization: Bearer …` des requêtes protégées. Une erreur de cette vérification annule la session côté navigateur ; le rechargement efface la session en mémoire.
+6. Après vérification de la signature, l’API retourne un token. Le client demande le compte à `GET /user`, puis enregistre le token Bearer dans le stockage local avant de rediriger vers `/veillee`. Le token est placé dans l’en-tête `Authorization: Bearer …` des requêtes protégées. Au rechargement, le client revalide le token avec `GET /user` ; une réponse 401 supprime la session enregistrée. Un utilisateur déjà connecté qui ouvre `/obole` est redirigé vers `/veillee`.
 
 Le backend doit avoir l’exécutable `gpg` disponible dans son environnement. Chaque vérification utilise un trousseau temporaire isolé, limité à la clé publique enregistrée, avec des délais d’exécution bornés et un nettoyage après l’opération. Le challenge est à usage unique et sa durée de vie est de cinq minutes. Les routes et payloads sont décrits dans `api.json` et `abyss-backend/api.json`.
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { requestChallenge, submitChallenge } from '../services/authApi.js';
 import { ApiError } from '../services/apiClient.js';
@@ -23,9 +23,10 @@ function errorText(error) {
 }
 
 export default function AuthenticationPage() {
-  const { signIn } = useAuth();
+  const { signIn, isAuthenticated, isLoading: authLoading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const registrationSuccess = location.state?.registrationSuccess === true;
   const [challenge, setChallenge] = useState(null);
   const [remaining, setRemaining] = useState(0);
   const [signedMessage, setSignedMessage] = useState('');
@@ -110,7 +111,7 @@ export default function AuthenticationPage() {
       if (!response?.token) throw new Error('La réponse de connexion ne contient pas de token.');
       await signIn(response.token, { pseudo: response.pseudo });
       setChallenge(null);
-      navigate(location.state?.from || '/sceau', { replace: true });
+      navigate('/veillee', { replace: true });
     } catch (requestError) {
       setError(errorText(requestError));
       if (requestError instanceof ApiError && requestError.status === 401) {
@@ -132,9 +133,24 @@ export default function AuthenticationPage() {
     && signedMessage.includes('-----BEGIN PGP SIGNATURE-----')
     && signedMessage.trim().endsWith('-----END PGP SIGNATURE-----');
 
+  if (authLoading) {
+    return (
+      <section className="page-section auth-page">
+        <LoadingMessage>Vérification du sceau…</LoadingMessage>
+      </section>
+    );
+  }
+
+  if (isAuthenticated) return <Navigate to="/veillee" replace />;
+
   return (
     <section className="page-section auth-page">
       <h1 className="page-title">L'obole</h1>
+      {registrationSuccess && (
+        <p className="field-note registration-confirmation" role="status">
+          Ton compte est créé. Tire une pièce pour te connecter.
+        </p>
+      )}
       <figure className="traversee">
         <BoatCanvas progress={progress} />
         <figcaption className="crossing-caption">{caption}</figcaption>
@@ -143,9 +159,9 @@ export default function AuthenticationPage() {
       <div className="duo auth-layout">
         <div className="auth-form-column">
           <ol className="auth-steps">
-            <li><span>1</span> le passeur tire une pièce (le défi)</li>
-            <li><span>2</span> tu la signes dans ton terminal, avec la commande ci-dessous</li>
-            <li><span>3</span> tu rends la pièce marquée avant qu'elle ne sombre</li>
+            <li><span></span> le passeur tire une pièce (le défi)</li>
+            <li><span></span> tu la signes dans ton terminal, avec la commande ci-dessous</li>
+            <li><span></span> tu rends la pièce marquée avant qu'elle ne sombre</li>
           </ol>
           <div
             className={`obole ${remaining < 30000 && remaining > 0 ? 'urge' : ''}`}
@@ -187,7 +203,7 @@ export default function AuthenticationPage() {
             </label>
             {challenge
               ? <CommandCard kind="sign" system={system} onSystemChange={setSystem} name={keyName} challenge={challenge.text} />
-              : <p className="cmds-vide">Tire d’abord une pièce. La commande pour la signer s’écrira ici.</p>}
+              : <p className="cmds-vide">Tire d’abord une pièce.</p>}
           </div>
         </div>
         <div>
@@ -201,7 +217,16 @@ export default function AuthenticationPage() {
               spellCheck="false"
               value={signedMessage}
               onChange={(event) => setSignedMessage(event.target.value)}
-              placeholder="-----BEGIN PGP SIGNED MESSAGE-----"
+              placeholder="-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+ABYSS-AUTH-VK6WYDZH/AFN4BH2WN7ZDUW//YCZZ8XMWAOUIDPS91FPPO0AWOOSFYXAHEG7/VNW14RSBLWPG==
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQS3dpLxO3DLJm3uw+Wvrn0IQYWCsgUCaypXIgAKCRCvrn0IQYWC
+FOnAZIVab49tC2f60lJguj4CD9KORws=
+=1ksh
+-----END PGP SIGNATURE-----"
             />
             {error && <ErrorMessage>{errorText({ message: error })}</ErrorMessage>}
             <button
