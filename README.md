@@ -53,7 +53,7 @@ L’interface reprend la composition desktop des maquettes et adapte les colonne
 └── vite.config.js
 ```
 
-Les fichiers `src/maquette-bienvenue.html`, `src/maquette.html` et `api.json` sont conservés comme références. Le dossier `abyss-backend/` n’est pas modifié par cette application.
+Les fichiers `src/maquette-bienvenue.html`, `src/maquette.html` et `api.json` sont conservés comme références. Le dossier `abyss-backend/` contient l’API Laravel ; son flux de connexion a été adapté pour vérifier les défis signés avec GnuPG côté serveur.
 
 ## Installation et lancement
 
@@ -75,7 +75,7 @@ npm run build
 npm run preview
 ```
 
-Le projet utilise React, React Router, Vite et OpenPGP.js. OpenPGP.js est chargé à la demande au moment d’inscrire ou de signer une clé ; la page d’accueil n’a donc pas à télécharger cette bibliothèque. Comme la maquette, le projet charge aussi Grenze Gotisch et IM Fell English depuis Google Fonts.
+Le projet utilise React, React Router, Vite et OpenPGP.js. OpenPGP.js est chargé à la demande pour lire et valider une clé publique lors de l’inscription ; il ne signe rien dans le navigateur. Comme la maquette, le projet charge aussi Grenze Gotisch et IM Fell English depuis Google Fonts.
 
 ## Configuration de l’API
 
@@ -97,7 +97,7 @@ En développement, l’API doit être accessible à cette adresse et autoriser l
 | `/veillee` | Veillée | Charge les sujets et les réponses réels, permet de rechercher, filtrer les pierres gardées dans l’onglet et d’ouvrir un sujet. |
 | `/inhumer` | Inhumation | Formulaire authentifié de création d’un sujet. |
 | `/sceller` | Inscription | Valide une clé publique OpenPGP dans le navigateur, puis l’envoie à l’API. |
-| `/obole` | Connexion | Tire un challenge, le fait signer localement et transmet sa signature à l’API. |
+| `/obole` | Connexion | Tire un défi, affiche une commande GnuPG à lancer dans le terminal, puis transmet à l’API le bloc complet signé collé par la personne. |
 | `/puits` | Puits | Murmures éphémères en mémoire de l’onglet et outil local de chiffrement d’urne. |
 | `/sceau` | Identité | Affiche l’identité, propose de créer un profil et affiche les membres renvoyés par l’API. |
 | `/lexique` | Lexique | Glossaire français filtrable, sans données de membre inventées. |
@@ -114,8 +114,9 @@ Les composants d’interface sont dans `src/components/`. Les composants visuels
 | `ProtectedRoute` | Aucune | Vérifie la session en mémoire et rend ses routes enfants ou redirige vers la connexion. |
 | `StatusMessage` | `LoadingMessage({ children })`, `ErrorMessage({ children, onRetry? })`, `EmptyMessage({ children, className? })` | Messages cohérents d’attente, d’erreur réessayable et de liste vide. |
 | `HoldButton` | `disabled`, `onComplete`, `children`, `label` | Demande un appui maintenu avant de lancer une action, avec prise en charge du clavier et des préférences de mouvement réduit. |
-| `KeyRegistrationForm` | Aucune | Son bouton « je veux juste essayer » soumet la vraie clé publique du formulaire : le composant la valide dans le navigateur, appelle l’inscription API, puis propose d’aller à la connexion. |
+| `KeyRegistrationForm` | Aucune | Soumet la clé publique du formulaire : le composant la valide dans le navigateur, appelle l’inscription API, puis propose d’aller à la connexion. |
 | `CommandGuide` | Aucune | Génère des commandes GnuPG adaptées à Linux, macOS ou Windows ; les commandes peuvent être copiées. |
+| `CommandCard` | `kind`, `system`, `onSystemChange`, `name`, `challenge?` | Affiche une commande GnuPG adaptée au système sélectionné. En mode `sign`, elle incorpore le défi courant et le nom de clé saisi ; le bouton copie la commande. |
 | `BoatCanvas` | `progress` (nombre de 0 à 1) | Dessine et anime la barque et le passeur dans un canvas. |
 | `Raven` | `enabled` | Dessine le corbeau, le fait se poser sur une pierre visible (ou sur la navigation si la liste est vide), puis le déplace entre les éléments visibles. Gère ses réactions et son interaction de glisser-déposer. |
 | `Icon` | `name`, `className?` | Fournit les SVG d’interface réutilisés. |
@@ -128,7 +129,7 @@ Les composants d’interface sont dans `src/components/`. Les composants visuels
 | --- | --- |
 | `WelcomePage.jsx` | Page d’accueil indépendante du cadre de navigation. Présente les règles, l’inscription, les commandes de génération de clé et des liens vers la veillée et le lexique. |
 | `RegistrationPage.jsx` | Page d’inscription complémentaire : réutilise `KeyRegistrationForm` et `CommandGuide`. |
-| `AuthenticationPage.jsx` | Gère la durée de vie du challenge, la saisie temporaire de clé privée et de phrase de passe, la signature, les messages d’échec et la redirection après connexion. |
+| `AuthenticationPage.jsx` | Gère le défi et son compte à rebours, le nom de clé, la commande GnuPG et le collage du bloc signé. Le navigateur ne demande ni ne lit de clé privée ou de phrase de passe. |
 | `BoardPage.jsx` | Charge sujets et réponses, regroupe les sujets selon leur dernière activité, filtre par recherche et ouvre `TopicDrawer`. Les pierres gardées sont enregistrées localement dans le navigateur. |
 | `ComposeTopicPage.jsx` | Valide et envoie un sujet avec l’utilisateur connecté. L’étiquette d’anonymat et le contenu suivent le contrat Laravel. |
 | `WellPage.jsx` | Contient les murmures d’une minute en mémoire et les formulaires de chiffrement/déchiffrement local. Aucun message n’est envoyé à l’API. |
@@ -147,7 +148,7 @@ Les composants d’interface sont dans `src/components/`. Les composants visuels
 | `src/contexts/authContext.js` | Définit le contexte partagé par le provider et le hook. |
 | `src/hooks/useAuth.js` | Hook d’accès au contexte d’authentification ; signale une erreur s’il est appelé hors provider. |
 | `src/services/apiClient.js` | Centralise l’URL, les en-têtes JSON, le Bearer token, l’analyse des réponses et les erreurs HTTP. |
-| `src/services/authApi.js` | Routes d’inscription et de session, lecture des clés OpenPGP et signature détachée du challenge. |
+| `src/services/authApi.js` | Routes d’inscription et de session, lecture de clé publique et envoi de `{ challenge_id, signed_message }`. |
 | `src/services/forumApi.js` | Routes de sujets, réponses, profils et utilisateurs ; construit leurs payloads Laravel. |
 | `src/services/localCipher.js` | Chiffrement AES-GCM local du cryptex, avec clé dérivée par PBKDF2. |
 | `src/assets/fonts/` | Fichiers locaux d’Alegreya, Courier Prime et Old Standard TT (chiffres, comme dans la maquette). |
@@ -164,8 +165,8 @@ La base des chemins est `VITE_API_BASE_URL`, généralement `http://127.0.0.1:80
 | Méthode et chemin | Appel depuis le front | Authentification |
 | --- | --- | --- |
 | `POST /users` | Inscrire une clé publique (`{ public_key }`) | Non |
-| `GET /generate-challenge` | Obtenir `challenge` et `challenge_id` | Non |
-| `POST /login` | Envoyer `{ challenge_id, signature }` ; reçoit le token et le pseudo | Non |
+| `GET /generate-challenge` | Obtenir `challenge`, `challenge_id`, `expires_in` (secondes) et `expires_at` (date ISO) | Non |
+| `POST /login` | Envoyer `{ challenge_id, signed_message }`, où `signed_message` est le bloc complet `gpg --clearsign` ; reçoit le token et le pseudo | Non |
 | `GET /user` | Charger le compte courant après connexion | Bearer |
 | `DELETE /logout` | Révoquer la session côté API | Bearer |
 | `GET /topics` | Charger le registre des sujets | Non |
@@ -181,18 +182,23 @@ Les formes effectivement renvoyées par le backend peuvent différer du schéma 
 
 Les routes API ne couvrent pas les murmures, les offrandes et les pactes. Les offrandes et les pactes ne sont donc pas présentés comme des actions dans l’interface ; le lexique précise cette limite. Le cryptex est un outil entièrement local. Il n’utilise pas le chiffrement XOR de démonstration de la maquette.
 
-## Authentification par challenge signé
+## Authentification par défi signé
 
 1. À l’inscription, le navigateur lit et valide la clé publique ASCII Armor avec OpenPGP.js, puis envoie uniquement `{ public_key }` à `POST /users`.
-2. À la connexion, le navigateur demande un challenge à `GET /generate-challenge`. L’interface démarre un délai de cinq minutes, conformément à la maquette. La spécification `api.json` ne documente pas la durée de conservation côté serveur.
-3. La personne colle sa clé privée dans le formulaire. OpenPGP.js la lit et, si elle est protégée, la déchiffre en mémoire avec la phrase de passe. Le navigateur produit une signature OpenPGP détachée et armurée du challenge.
-4. Le navigateur envoie uniquement `{ challenge_id, signature }` à `POST /login`. Il ne transmet ni la clé privée ni la phrase de passe.
-5. Si l’API retourne un token, le client le garde uniquement dans le contexte React et demande le compte à `GET /user`. Le token est placé dans l’en-tête `Authorization: Bearer …` des requêtes protégées. Une erreur de cette vérification annule la session côté navigateur.
-6. Après chaque tentative de signature, les champs de clé privée et de phrase de passe sont vidés. Ils ne sont écrits ni dans `localStorage`, ni dans un cookie, ni dans un stockage persistant. La session en mémoire disparaît au rechargement.
+2. À la connexion, `GET /generate-challenge` retourne une chaîne aléatoire, un UUID et son expiration. Le serveur garde le défi cinq minutes ; l’interface utilise l’horodatage renvoyé pour son anneau de compte à rebours.
+3. La personne choisit le nom de sa clé et lance dans son terminal la commande affichée, qui utilise `gpg --clearsign`. La clé privée reste dans son trousseau GnuPG local. Le navigateur ne la demande, ne la lit, ne la signe et ne la stocke jamais.
+4. La personne colle l’intégralité du bloc `BEGIN PGP SIGNED MESSAGE` à `END PGP SIGNATURE` dans « La pièce scellée ». Le navigateur envoie uniquement `{ challenge_id, signed_message }` à `POST /login`.
+5. Laravel extrait l’empreinte annoncée par la signature pour retrouver le compte, importe uniquement la clé publique déjà enregistrée dans un répertoire GnuPG temporaire, puis demande à GnuPG de vérifier cryptographiquement la signature et son contenu par rapport au défi en cache. Un défi manquant/expiré ou une signature invalide ne crée pas de session.
+6. Après vérification, l’API retourne un token. Le client le garde uniquement dans le contexte React et demande le compte à `GET /user`. Le token est placé dans l’en-tête `Authorization: Bearer …` des requêtes protégées. Une erreur de cette vérification annule la session côté navigateur ; le rechargement efface la session en mémoire.
 
-### Limite de sécurité côté backend
+Le backend doit avoir l’exécutable `gpg` disponible dans son environnement. Chaque vérification utilise un trousseau temporaire isolé, limité à la clé publique enregistrée, avec des délais d’exécution bornés et un nettoyage après l’opération. Le challenge est à usage unique et sa durée de vie est de cinq minutes. Les routes et payloads sont décrits dans `api.json` et `abyss-backend/api.json`.
 
-Dans le contrôleur Laravel actuellement présent dans le dépôt, `AuthController::login` extrait l’empreinte de la signature et consomme le challenge, mais ne vérifie pas cryptographiquement que la signature OpenPGP correspond au contenu du challenge conservé par le serveur. Le front-end ne peut pas corriger cette validation manquante. Tant que le backend n’effectue pas cette vérification, une connexion ne doit pas être considérée comme une preuve cryptographique fiable, même si le navigateur signe correctement le challenge. Aucun fichier du backend n’a été modifié.
+Les tests d’intégration de cette connexion génèrent une vraie clé GnuPG temporaire et vérifient l’acceptation d’une signature valide, le rejet d’un défi différent, le rejet d’un texte signé altéré et le rejet d’un défi expiré :
+
+```bash
+cd abyss-backend
+php artisan test --filter=AuthSignedMessageTest
+```
 
 ## Notes sur les données et la confidentialité
 

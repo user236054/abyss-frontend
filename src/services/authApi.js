@@ -8,10 +8,10 @@ export function requestChallenge() {
   return apiRequest('/generate-challenge');
 }
 
-export function submitChallenge(challengeId, signature) {
+export function submitChallenge(challengeId, signedMessage) {
   return apiRequest('/login', {
     method: 'POST',
-    body: { challenge_id: challengeId, signature },
+    body: { challenge_id: challengeId, signed_message: signedMessage },
   });
 }
 
@@ -22,23 +22,6 @@ export async function inspectPublicKey(armoredKey) {
     fingerprint: key.getFingerprint().toUpperCase(),
     userIds: key.getUserIDs(),
   };
-}
-
-export async function signChallenge(challenge, armoredPrivateKey, passphrase) {
-  const openpgp = await import('openpgp');
-  const privateKey = await openpgp.readPrivateKey({ armoredKey: armoredPrivateKey });
-  const signingKey = privateKey.isDecrypted()
-    ? privateKey
-    : await openpgp.decryptKey({ privateKey, passphrase });
-  const message = await openpgp.createMessage({ text: challenge });
-  const signature = await openpgp.sign({
-    message,
-    signingKeys: signingKey,
-    detached: true,
-    format: 'armored',
-  });
-
-  return typeof signature === 'string' ? signature : new TextDecoder().decode(signature);
 }
 
 export function fetchCurrentUser(token) {
