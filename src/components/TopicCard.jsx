@@ -17,7 +17,7 @@ export default function TopicCard({ topic, replies, onOpen, shape = 0, depth, sa
   const title = topic.title || 'Sujet sans titre';
   const anonymous = topic.is_anonym === true || topic.is_anonym === 1
     || topic.is_anonym === '1' || topic.is_anonym === 'true';
-  const author = anonymous ? 'sans visage' : topic.user || 'membre';
+  const author = anonymous ? 'sans visage' : topic?.user?.pseudo || 'membre';
   const views = Number(topic.watch_topic) || 0;
   const created = new Date(topic.created_at);
   const date = Number.isNaN(created.getTime()) ? null : created;

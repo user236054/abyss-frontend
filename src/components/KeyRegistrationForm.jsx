@@ -1,18 +1,12 @@
-import { useNavigate } from 'react-router-dom';
 import { ErrorMessage } from './StatusMessage.jsx';
 
 export default function KeyRegistrationForm({ publicKey, setPublicKey, pending, error, result, submit }) {
-  const navigate = useNavigate();
-
   if (result) {
     return (
       <div className="registration-success" role="status">
         <h3>Ta clé publique est enregistrée.</h3>
         <p>Empreinte : <code>{result.fingerprint || 'non fournie par l’API'}</code></p>
         <p>Pseudo : {result.pseudo || 'non fourni par l’API'}.</p>
-        <button className="button button-primary" type="button" onClick={() => navigate('/obole')}>
-          se connecter par signature
-        </button>
       </div>
     );
   }

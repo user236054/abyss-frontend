@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import CommandCard, { detectSystem } from '../components/CommandCard.jsx';
 import KeyRegistrationForm from '../components/KeyRegistrationForm.jsx';
 import WaxSeal from '../components/WaxSeal.jsx';
@@ -105,7 +104,7 @@ export default function RegistrationPage() {
 
         <section className="registration-step registration-step-final" aria-labelledby="registration-step-seal">
           <div className="registration-step-copy">
-            <h2 id="registration-step-seal">Maintenir la cire</h2>
+            {/* <h2 id="registration-step-seal">Maintenir la cire</h2> */}
             {/* <p>Enfin, maintiens la cire pour t’inscrire.</p> */}
           </div>
           <aside className="tombe">
@@ -133,7 +132,7 @@ export default function RegistrationPage() {
             />
             <p className="cire-mot" aria-live="polite">{caption}</p>
             {error && <p className="cire-err" role="alert">{error}</p>}
-            <Link className="text-link" to="/obole">j’ai déjà un compte</Link>
+            {/* <Link className="text-link" to="/obole">j’ai déjà un compte</Link> */}
           </aside>
         </section>
       </div>

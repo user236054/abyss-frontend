@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import TopicCard from '../components/TopicCard.jsx';
 import TopicDrawer from '../components/TopicDrawer.jsx';
 import Icon from '../components/Icons.jsx';
@@ -22,10 +22,6 @@ function ageGroup(topic) {
   return 'deep';
 }
 
-function readBoard(signal) {
-  return Promise.all([fetchTopics(signal), fetchReplies(signal)]);
-}
-
 function readSavedTopics() {
   try {
     const stored = JSON.parse(localStorage.getItem('charnier-gardees') || '[]');
@@ -37,6 +33,7 @@ function readSavedTopics() {
 
 export default function BoardPage() {
   const [topics, setTopics] = useState([]);
+  const [nextCursor, setNextCursor] = useState(null);
   const [replies, setReplies] = useState([]);
   const [search, setSearch] = useState('');
   const [density, setDensity] = useState('dense');
@@ -44,13 +41,19 @@ export default function BoardPage() {
   const [saved, setSaved] = useState(readSavedTopics);
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
+  const loadMoreController = useRef(null);
 
   const refresh = useCallback(async (signal) => {
     try {
-      const [nextTopics, nextReplies] = await readBoard(signal);
-      setTopics(nextTopics);
+      const [topicPage, nextReplies] = await Promise.all([
+        fetchTopics(signal, { search: search.trim() }),
+        fetchReplies(signal),
+      ]);
+      setTopics(topicPage.items);
+      setNextCursor(topicPage.nextCursor);
       setReplies(nextReplies);
       setError('');
     } catch (requestError) {
@@ -58,15 +61,22 @@ export default function BoardPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [search]);
 
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    readBoard(controller.signal)
-      .then(([nextTopics, nextReplies]) => {
+    const timer = window.setTimeout(() => {
+      setLoading(true);
+      setError('');
+      Promise.all([
+        fetchTopics(controller.signal, { search: search.trim() }),
+        fetchReplies(controller.signal),
+      ])
+      .then(([topicPage, nextReplies]) => {
         if (!active) return;
-        setTopics(nextTopics);
+        setTopics(topicPage.items);
+        setNextCursor(topicPage.nextCursor);
         setReplies(nextReplies);
       })
       .catch((requestError) => {
@@ -75,11 +85,14 @@ export default function BoardPage() {
       .finally(() => {
         if (active) setLoading(false);
       });
+    }, search.trim() ? 250 : 0);
     return () => {
       active = false;
+      window.clearTimeout(timer);
       controller.abort();
+      loadMoreController.current?.abort();
     };
-  }, [refreshKey]);
+  }, [refreshKey, search]);
 
   useEffect(() => {
     try {
@@ -120,17 +133,10 @@ export default function BoardPage() {
   }, [topics]);
 
   const filteredTopics = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase('fr');
     return [...topics]
-      .filter((topic) => {
-        const matchesQuery = !query
-          || `${topic.title || ''} ${Array.isArray(topic.content) ? topic.content.join(' ') : topic.content || ''}`
-            .toLocaleLowerCase('fr')
-            .includes(query);
-        return matchesQuery && (!savedOnly || saved.has(String(topic.id)));
-      })
+      .filter((topic) => !savedOnly || saved.has(String(topic.id)))
       .sort((left, right) => lastActivityAt(right) - lastActivityAt(left));
-  }, [topics, search, savedOnly, saved]);
+  }, [topics, savedOnly, saved]);
 
   const groups = useMemo(
     () => [
@@ -151,6 +157,29 @@ export default function BoardPage() {
       else next.add(key);
       return next;
     });
+  }
+
+  async function loadMore() {
+    if (!nextCursor || loadingMore) return;
+    const controller = new AbortController();
+    loadMoreController.current = controller;
+    setLoadingMore(true);
+    setError('');
+    try {
+      const page = await fetchTopics(controller.signal, {
+        cursor: nextCursor,
+        search: search.trim(),
+      });
+      setTopics((current) => {
+        const existing = new Set(current.map((topic) => String(topic.id)));
+        return [...current, ...page.items.filter((topic) => !existing.has(String(topic.id)))];
+      });
+      setNextCursor(page.nextCursor);
+    } catch (requestError) {
+      if (requestError.name !== 'AbortError') setError(requestError.message);
+    } finally {
+      setLoadingMore(false);
+    }
   }
 
   return (
@@ -193,9 +222,7 @@ export default function BoardPage() {
           gardées           <span>{saved.size || ''}</span>
         </button>
         <span className="board-count compte" aria-live="polite">
-          {filteredTopics.length === topics.length
-            ? `${topics.length} fosses`
-            : `${filteredTopics.length} sur ${topics.length} fosses`}
+          {filteredTopics.length} fosses chargées
         </span>
       </div>
 
@@ -239,6 +266,11 @@ export default function BoardPage() {
             </section>
           ))}
         </div>
+      )}
+      {!loading && !error && nextCursor && (
+        <button className="button button-primary load-more-topics" type="button" onClick={loadMore} disabled={loadingMore}>
+          {loadingMore ? 'la terre résiste…' : 'Creuser plus profond'}
+        </button>
       )}
 
       {selected && (

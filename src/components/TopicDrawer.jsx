@@ -3,22 +3,12 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { createReply, fetchTopic } from '../services/forumApi.js';
 import { ErrorMessage } from './StatusMessage.jsx';
+import MarkdownEditor from './MarkdownEditor.jsx';
+import RichText from './RichText.jsx';
 
 function contentText(value) {
   if (Array.isArray(value)) return value.join('\n');
   return typeof value === 'string' ? value : '';
-}
-
-function RedactedText({ text }) {
-  return text.split(/(\|\|.+?\|\|)/gs).map((part, index) => {
-    if (!part.startsWith('||') || !part.endsWith('||')) return part;
-    return (
-      <details className="redacted-text" key={`${index}-${part.length}`}>
-        <summary>passage caviardé</summary>
-        <span>{part.slice(2, -2)}</span>
-      </details>
-    );
-  });
 }
 
 export default function TopicDrawer({
@@ -36,8 +26,15 @@ export default function TopicDrawer({
   const [anonymous, setAnonymous] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const closeTimer = useRef(0);
+
+  useEffect(() => {
+    if (!success) return undefined;
+    const timer = window.setTimeout(() => setSuccess(''), 1800);
+    return () => window.clearTimeout(timer);
+  }, [success]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -79,6 +76,12 @@ export default function TopicDrawer({
   const body = contentText(detail.content);
   const topicIsAnonymous = detail.is_anonym === true || detail.is_anonym === 1
     || detail.is_anonym === '1' || detail.is_anonym === 'true';
+  const topicAuthor = typeof detail.user === 'string' ? detail.user : detail.user?.pseudo;
+
+  function quoteReply(item) {
+    const quote = contentText(item.content).split('\n').map((line) => `> ${line}`).join('\n');
+    setReply((current) => `${current}${current ? '\n\n' : ''}${quote}\n\n`);
+  }
 
   async function submitReply(event) {
     event.preventDefault();
@@ -87,10 +90,11 @@ export default function TopicDrawer({
     setError('');
     try {
       await createReply(
-        { topicId: topic.id, userId: user.id, content: reply.trim(), anonymous },
+        { topicId: topic.id, content: reply.trim(), anonymous },
         token,
       );
       setReply('');
+      setSuccess('Ton râle a été entendu.');
       await onRefresh();
     } catch (requestError) {
       setError(requestError.message);
@@ -117,68 +121,76 @@ export default function TopicDrawer({
           </button>
           <span className="t-esc">Échap</span>
         </div>
-        <div className="drawer-scroll t-defile">
-          <div className="topic-details-meta t-meta">
-            <span>{topicIsAnonymous ? 'sans visage' : detail.user || 'membre'}</span>
-            <span>{detail.created_at ? new Date(detail.created_at).toLocaleString('fr-FR') : ''}</span>
-            <span>{Number(detail.watch_topic) || 0} regards</span>
-          </div>
-          <h2 className="drawer-title t-titre">{detail.title}</h2>
-          {detailError && <p className="inline-warning">{detailError}</p>}
-          <p className="topic-body depouille">
-            <RedactedText text={body} />
-          </p>
-          <section className="reply-list t-rales" aria-labelledby="reply-heading">
+        <div className="drawer-scroll t-defile maquette-replies">
+          <article className="maquette-fosse">
+            <h2 className="drawer-title t-titre">{detail.title}</h2>
+            <div className="topic-details-meta t-meta">
+              <span>{topicIsAnonymous ? 'sans visage' : topicAuthor || 'membre'}</span>
+              <span>{detail.created_at ? new Date(detail.created_at).toLocaleString('fr-FR') : ''}</span>
+              <span>{Number(detail.watch_topic) || 0} regards</span>
+            </div>
+            {detailError && <p className="inline-warning">{detailError}</p>}
+            <RichText className="topic-body depouille">{body}</RichText>
+          </article>
+          <section className="reply-list t-rales maquette-thread" aria-labelledby="reply-heading">
             <h3 id="reply-heading" className="section-title rales-t">
               {topicReplies.length
                 ? `${topicReplies.length} ${topicReplies.length === 1 ? 'râle' : 'râles'}`
-                : 'Aucun râle'}
+                : ''}
             </h3>
             {topicReplies.length === 0 ? (
-              <p className="empty-copy">Personne n’a encore parlé ici. La première voix peut être la tienne.</p>
+              <p className="empty-copy"></p>
             ) : (
-              topicReplies.map((item, index) => (
-                <article className="reply-card rale" key={item.reply_id || item.id || index}>
-                  <div className="reply-meta qui">
-                    <span className="rale-id">{String(index + 1).padStart(2, '0')}</span>
-                    <span>
+              topicReplies.map((item) => (
+                <article className="reply-card rale" key={item.reply_id}>
+                  <div className="maquette-rale-stone" aria-hidden="true">
+                    {(item.is_anonyme === true || item.is_anonyme === 1
+                      || item.is_anonyme === '1' || item.is_anonyme === 'true')
+                      ? '?'
+                      : (item.user?.pseudo || '?').slice(0, 1).toUpperCase()}
+                  </div>
+                  <header className="maquette-rale-header">
+                    <strong>
                       {item.is_anonyme === true || item.is_anonyme === 1
                         || item.is_anonyme === '1' || item.is_anonyme === 'true'
                         ? 'sans visage'
-                        : item.user_id || 'membre'}
-                    </span>
-                    {item.creted_at && <time>{new Date(item.creted_at).toLocaleString('fr-FR')}</time>}
-                  </div>
-                  <p className="rale-c">{item.content}</p>
+                        : item.user?.pseudo || 'membre'}
+                    </strong>
+                    {item.created_at && <time>{new Date(item.created_at).toLocaleString('fr-FR')}</time>}
+                    <button className="maquette-citer" type="button" onClick={() => quoteReply(item)}>citer</button>
+                  </header>
+                  <RichText className="rale-c">{contentText(item.content)}</RichText>
                 </article>
               ))
             )}
           </section>
           {isAuthenticated ? (
-            <form className="reply-form gemir" onSubmit={submitReply}>
-              <label className="field-label" htmlFor="reply-content">
+            <form className="reply-form gemir maquette-reply-form" onSubmit={submitReply}>
+              <label className="section-title" htmlFor="reply-content">
                 Ajouter un râle
               </label>
-              <textarea
+              <MarkdownEditor
                 id="reply-content"
-                required
                 maxLength={10000}
                 value={reply}
-                onChange={(event) => setReply(event.target.value)}
+                onChange={setReply}
                 placeholder="Écris ta réponse…"
               />
-              <div className="visage" role="group" aria-label="Visage de la réponse">
-                <button type="button" aria-pressed={anonymous} onClick={() => setAnonymous(true)}>
-                  sans visage
-                </button>
-                <button type="button" disabled={!isAuthenticated} aria-pressed={!anonymous} onClick={() => setAnonymous(false)}>
-                  sous mon sceau
+              <div className="maquette-reply-actions">
+                <div className="visage" role="group" aria-label="Visage de la réponse">
+                  <button type="button" aria-pressed={anonymous} onClick={() => setAnonymous(true)}>
+                    sans visage
+                  </button>
+                  <button type="button" disabled={!isAuthenticated} aria-pressed={!anonymous} onClick={() => setAnonymous(false)}>
+                    sous mon sceau
+                  </button>
+                </div>
+                <button className="button button-primary maquette-button" type="submit" disabled={saving || Boolean(success) || !reply.trim()}>
+                  {saving ? 'publication…' : 'Publier'}
                 </button>
               </div>
               {error && <ErrorMessage>{error}</ErrorMessage>}
-              <button className="button button-primary btn" type="submit" disabled={saving || !reply.trim()}>
-                {saving ? 'envoi…' : 'envoyer'}
-              </button>
+              {success && <p className="maquette-success" role="status">{success}</p>}
             </form>
           ) : (
             <p className="empty-copy">

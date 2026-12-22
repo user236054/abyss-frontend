@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { requestChallenge, submitChallenge } from '../services/authApi.js';
 import { ApiError } from '../services/apiClient.js';
@@ -23,7 +23,7 @@ function errorText(error) {
 }
 
 export default function AuthenticationPage() {
-  const { signIn, isAuthenticated, isLoading: authLoading } = useAuth();
+  const { signIn, signOut, isAuthenticated, isLoading: authLoading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const registrationSuccess = location.state?.registrationSuccess === true;
@@ -36,6 +36,9 @@ export default function AuthenticationPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [copyMessage, setCopyMessage] = useState('');
+  const [loginSuccess, setLoginSuccess] = useState('');
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
 
   useEffect(() => {
     if (!challenge) return undefined;
@@ -49,6 +52,12 @@ export default function AuthenticationPage() {
     }, 1000);
     return () => window.clearInterval(timer);
   }, [challenge]);
+
+  useEffect(() => {
+    if (!loginSuccess) return undefined;
+    const timer = window.setTimeout(() => navigate('/veillee', { replace: true }), 1800);
+    return () => window.clearTimeout(timer);
+  }, [loginSuccess, navigate]);
 
   async function drawChallenge() {
     setLoadingChallenge(true);
@@ -111,7 +120,7 @@ export default function AuthenticationPage() {
       if (!response?.token) throw new Error('La réponse de connexion ne contient pas de token.');
       await signIn(response.token, { pseudo: response.pseudo });
       setChallenge(null);
-      navigate('/veillee', { replace: true });
+      setLoginSuccess('Connexion réussie. La Veillée t’attend.');
     } catch (requestError) {
       setError(errorText(requestError));
       if (requestError instanceof ApiError && requestError.status === 401) {
@@ -133,6 +142,18 @@ export default function AuthenticationPage() {
     && signedMessage.includes('-----BEGIN PGP SIGNATURE-----')
     && signedMessage.trim().endsWith('-----END PGP SIGNATURE-----');
 
+  async function disconnect() {
+    setSigningOut(true);
+    setLogoutError('');
+    try {
+      await signOut();
+    } catch (requestError) {
+      setLogoutError(requestError.message);
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
   if (authLoading) {
     return (
       <section className="page-section auth-page">
@@ -141,7 +162,27 @@ export default function AuthenticationPage() {
     );
   }
 
-  if (isAuthenticated) return <Navigate to="/veillee" replace />;
+  if (isAuthenticated) {
+    return (
+      <section className="page-section auth-page obole-connected">
+        <h1 className="page-title">L’obole</h1>
+        {loginSuccess ? (
+          <p className="maquette-success" role="status">{loginSuccess}</p>
+        ) : (
+          <>
+            <p className="field-note">Tu es déjà connecté.</p>
+            <p className="ligne">
+              <Link className="button button-primary" to="/veillee">La Veillée</Link>
+              <button className="button button-quiet" type="button" onClick={disconnect} disabled={signingOut}>
+                {signingOut ? 'déconnexion…' : 'Se déconnecter'}
+              </button>
+            </p>
+            {logoutError && <ErrorMessage>{logoutError}</ErrorMessage>}
+          </>
+        )}
+      </section>
+    );
+  }
 
   return (
     <section className="page-section auth-page">

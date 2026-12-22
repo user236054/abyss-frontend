@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abyss — éditeur, réponses, profil</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#e5ddcb;--carte:#d8cfbb;--champ:#d4cbb7;--trait:#c2b9a5;--encre:#24232a;--doux:#625d52;--braise:#8f3a28;--sauge:#476052;--ocre:#80560f;--nuit:#345070}
+[data-theme=sombre]{--fond:#111218;--carte:#1b1d26;--champ:#252731;--trait:#343743;--encre:#ddd3bd;--doux:#a29d91;--braise:#d0694e;--sauge:#93a896;--ocre:#c59b62;--nuit:#8aa9cf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--encre);font:17px/1.6 Alegreya,serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--sauge);outline-offset:2px}
+.demo{display:flex;gap:18px;padding:10px 24px;border-bottom:1px dashed var(--trait);font-size:14px}
+.demo button.on{border-bottom:2px solid var(--braise)}
+.vue{display:none;max-width:960px;margin:0 auto;padding:28px 24px 60px}.vue.on{display:block}
+h1{font-size:34px;line-height:1.2}h2{font-size:21px;margin-bottom:10px}
+.doux{color:var(--doux);font-size:14px}
+.sc{font-family:"Alegreya SC",serif}
+.btn{font:700 15px "Alegreya SC",serif;padding:9px 20px;border:1px solid var(--trait);border-bottom:2px solid var(--braise)}
+.btn:hover{background:var(--champ)}.btn.second{border-bottom-color:var(--trait)}
+.ligne{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* éditeur */
+.ed{border:1px solid var(--trait);border-radius:6px;overflow:hidden;margin:8px 0}
+.barre{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 8px;background:var(--carte);border-bottom:1px solid var(--trait)}
+.barre button{min-width:32px;height:32px;border-radius:4px;padding:0 8px}
+.barre button:hover{background:var(--champ)}
+.barre .pastille{min-width:18px;width:18px;height:18px;border-radius:50%;padding:0;margin:0 3px}
+.barre .onglets{margin-left:auto;font-family:"Alegreya SC",serif;font-size:14px}
+.onglets .on{border-bottom:2px solid var(--braise);border-radius:0}
+.ed textarea,.apercu{display:block;width:100%;min-height:170px;padding:14px 16px;background:var(--champ);border:0;resize:vertical}
+.apercu{display:none;background:var(--fond)}
+.md{overflow-wrap:anywhere}
+.md a{color:var(--nuit)}
+.md code{font:14px monospace;background:var(--carte);padding:1px 5px;border-radius:3px}
+.md pre{background:var(--carte);padding:10px 12px;border-radius:4px;overflow:auto;margin:8px 0}.md pre code{padding:0}
+.md blockquote{border-left:3px solid var(--trait);padding-left:12px;color:var(--doux);font-style:italic}
+.c-braise{color:var(--braise)}.c-sauge{color:var(--sauge)}.c-ocre{color:var(--ocre)}.c-nuit{color:var(--nuit)}
+/* réponses */
+.fosse{background:var(--carte);border-radius:90px 90px 4px 4px/36px 36px 4px 4px;padding:30px 32px 22px;text-align:center}
+.fosse .md{text-align:left;margin-top:14px}
+.fil{margin:30px 0 34px 19px;border-left:1px solid var(--trait)}
+.rale{position:relative;padding:0 0 26px 40px}
+.pierre{position:absolute;left:-19px;top:0;width:38px;height:44px;border-radius:19px 19px 3px 3px;background:var(--champ);border:1px solid var(--trait);display:grid;place-items:center;font-weight:700;overflow:hidden}
+.rale header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rale .citer{margin-left:auto;font-style:italic;color:var(--doux);font-size:14px}
+.rale.moi .pierre{border-color:var(--braise)}
+/* profil */
+.profil{display:grid;grid-template-columns:260px 1fr;gap:36px;margin-top:26px}
+.bloc{border-top:1px solid var(--trait);padding:20px 0}
+.photo{width:180px;height:180px;border-radius:90px 90px 6px 6px;background:var(--champ) url("johan.jpg") top/cover;border:1px solid var(--trait);margin-bottom:14px}
+.bio{width:100%;min-height:110px;padding:12px 14px;background:var(--champ);border:0;border-radius:6px;resize:vertical}
+dl{margin-top:22px;font-size:15px}dt{color:var(--sauge)}dd{margin-bottom:12px;overflow-wrap:anywhere}
+.danger{color:var(--braise);font-style:italic}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160px);background:var(--encre);color:var(--fond);padding:14px 24px;border-radius:6px;border-bottom:3px solid var(--braise);transition:.3s;visibility:hidden;text-align:center;width:max-content;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:700px){.profil{grid-template-columns:1fr;gap:10px}.fosse{padding:26px 16px 18px}}
+</style>
+</head>
+<body>
+<nav class="demo" aria-label="Navigation de la maquette">
+  <button class="on" data-v="inhumer">Inhumer</button><button data-v="reponses">Réponses</button><button data-v="ame">Ton âme</button><button id="theme">Clair / sombre</button>
+</nav>
+
+<main class="vue on" id="inhumer">
+  <h1>Inhumer</h1>
+  <p style="margin:18px 0 4px"><label for="titre"><i>Épitaphe</i></label></p>
+  <input id="titre" class="bio" style="min-height:0" placeholder="Ce qui gît sous cette fosse…">
+  <p style="margin-top:18px"><i>Dépouille</i></p>
+  <div data-editeur data-ph="Raconte. Entoure un secret de ||deux barres|| pour le caviarder."></div>
+  <p class="doux">Le caviardage est visuel : le texte complet reste envoyé au serveur.</p>
+  <p style="margin-top:20px"><button class="btn" data-ok="Fosse creusée. On t'y emmène…">Inhumer</button></p>
+</main>
+
+<main class="vue" id="reponses">
+  <p class="ligne"><button class="btn second">← Retour aux fosses</button><button class="btn second">Garder cette pierre</button></p>
+  <article class="fosse" style="margin-top:20px">
+    <h1>Titre du sujet</h1>
+    <p class="doux">sacha · 22/12/2026 16:52 · 12 regards</p>
+    <div class="md"><p>Voici le contenu du sujet, avec du <strong>gras</strong>, de l'<em>italique</em>, <span class="c-braise">de la couleur</span> et un <a href="#">lien</a>.</p></div>
+  </article>
+  <h2 style="margin-top:30px">2 râles</h2>
+  <div class="fil">
+    <article class="rale"><div class="pierre" aria-hidden="true">?</div>
+      <header><strong>sans visage</strong><span class="doux">il y a 12 min</span><button class="citer">citer</button></header>
+      <div class="md"><p>Première réponse au sujet.</p></div></article>
+    <article class="rale moi"><div class="pierre" aria-hidden="true">S</div>
+      <header><strong>sacha</strong><span class="doux">il y a 3 min</span><button class="citer">citer</button></header>
+      <div class="md"><blockquote>Première réponse au sujet.</blockquote><p>Je réponds en citant.</p></div></article>
+  </div>
+  <h2>Ajouter un râle</h2>
+  <div data-editeur data-ph="Écris ta réponse…"></div>
+  <p class="ligne" style="justify-content:space-between"><span class="ligne" role="group" aria-label="Visage"><button class="btn visage">Sans visage</button><button class="btn second visage">Sous mon sceau</button></span><button class="btn" data-ok="Ton râle a été entendu.">Publier</button></p>
+</main>
+
+<main class="vue" id="ame">
+  <h1>Ce qu'il reste de toi</h1>
+  <div class="profil">
+    <aside>
+      <div class="photo" id="photo" role="img" aria-label="Photo de profil"></div>
+      <p class="ligne"><label class="btn">Changer<input type="file" id="fichier" accept="image/png,image/jpeg,image/webp" hidden></label><button class="danger" id="suppr">supprimer</button></p>
+      <p class="doux">JPG, PNG ou WebP, 2 Mo maximum.</p>
+      <dl><dt>pseudo</dt><dd>sacha</dd><dt>empreinte</dt><dd>B776 92F1 3B70 CB26 6DEE C3E5 AFAE 7D08 4185 82B2</dd></dl>
+    </aside>
+    <div>
+      <section class="bloc" style="border:0;padding-top:0">
+        <h2>Ta biographie</h2>
+        <textarea class="bio" id="bio" maxlength="500" placeholder="Qui étais-tu ?" aria-label="Biographie"></textarea>
+        <p class="ligne" style="justify-content:space-between"><span class="doux"><span id="nb">0</span> / 500</span><span class="ligne"><button class="danger" id="vider">effacer</button><button class="btn" data-ok="Profil enregistré.">Enregistrer</button></span></p>
+      </section>
+      <section class="bloc"><h2>Tes traces</h2><p class="ligne"><span><strong>3</strong> fosses</span><span><strong>12</strong> râles</span></p><p class="doux">Seules les publications sous ton sceau sont comptées.</p></section>
+      <section class="bloc"><h2>Ta clé</h2><details><summary>clé publique liée</summary><p class="doux">(clé affichée ici)</p></details></section>
+      <section class="bloc"><h2>Partir</h2><p class="ligne"><button class="btn second">Se déconnecter</button><button class="danger">Brûler le sceau</button></p></section>
+    </div>
+  </div>
+</main>
+
+<div class="toast" role="status" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+function md(t){
+  const garde=[], met=h=>'\u0000'+(garde.push(h)-1)+'\u0000';
+  t=t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+   .replace(/```\n?([\s\S]*?)```/g,(m,c)=>met('<pre><code>'+c+'</code></pre>'))
+   .replace(/`([^`\n]+)`/g,(m,c)=>met('<code>'+c+'</code>'))
+   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,x,u)=>met('<a href="'+u+'" rel="noopener noreferrer nofollow" target="_blank">'+x+'</a>'))
+   .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')
+   .replace(/\{(braise|sauge|ocre|nuit)\}([\s\S]*?)\{\/\1\}/g,'<span class="c-$1">$2</span>')
+   .replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>').replace(/\n/g,'<br>');
+  return t.replace(/\u0000(\d+)\u0000/g,(m,i)=>garde[i]);
+}
+$$('[data-editeur]').forEach(z=>{
+  z.className='ed';
+  z.innerHTML=`<div class="barre"><button data-a="**" title="Gras"><b>G</b></button><button data-a="*" title="Italique"><i>I</i></button><button data-l title="Lien">lien</button><button data-a="\`" title="Code">&lt;/&gt;</button><button data-q title="Citation">❝</button>${['braise','sauge','ocre','nuit'].map(c=>`<button class="pastille" data-c="${c}" title="Couleur ${c}" style="background:var(--${c})"></button>`).join('')}<span class="onglets"><button class="on" data-m="0">Écrire</button><button data-m="1">Aperçu</button></span></div><textarea placeholder="${z.dataset.ph}" aria-label="${z.dataset.ph}"></textarea><div class="apercu md"></div>`;
+  const ta=z.querySelector('textarea'),ap=z.querySelector('.apercu');
+  const entoure=(a,b)=>{const s=ta.selectionStart,e=ta.selectionEnd,x=ta.value.slice(s,e)||'texte';ta.setRangeText(a+x+b,s,e);ta.focus();ta.setSelectionRange(s+a.length,s+a.length+x.length)};
+  z.querySelector('.barre').onclick=ev=>{
+    const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.a)entoure(d.a,d.a); else if('l' in d)entoure('[','](https://)'); else if('q' in d)entoure('\n> ',''); else if(d.c)entoure(`{${d.c}}`,`{/${d.c}}`);
+    else if(d.m){const voir=d.m==='1';ap.innerHTML=md(ta.value)||'<span class="doux">Rien à montrer.</span>';ap.style.display=voir?'block':'none';ta.style.display=voir?'none':'block';z.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o===b))}
+  };
+});
+$$('.demo [data-v]').forEach(b=>b.onclick=()=>{$$('.vue').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));$$('.demo [data-v]').forEach(o=>o.classList.toggle('on',o===b))});
+$('#theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='clair'?'sombre':'clair'};
+let minuteur;
+$$('[data-ok]').forEach(b=>b.onclick=()=>{const t=$('#toast');t.textContent=b.dataset.ok;t.classList.add('on');clearTimeout(minuteur);minuteur=setTimeout(()=>t.classList.remove('on'),1800)});
+$$('.visage').forEach(b=>b.onclick=()=>$$('.visage').forEach(o=>o.classList.toggle('second',o!==b)));
+$$('.citer').forEach(b=>b.onclick=()=>{const t=$('#reponses textarea');t.value='> '+b.closest('.rale').querySelector('p').textContent+'\n\n';t.focus()});
+$('#bio').oninput=e=>$('#nb').textContent=e.target.value.length;
+$('#vider').onclick=()=>{$('#bio').value='';$('#nb').textContent=0};
+$('#suppr').onclick=()=>$('#photo').style.backgroundImage='none';
+$('#fichier').onchange=e=>{const f=e.target.files[0];if(f)$('#photo').style.backgroundImage=`url("${URL.createObjectURL(f)}")`};
+</script>
+</body>
+</html>
