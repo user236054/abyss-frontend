@@ -145,7 +145,7 @@ export default function AuthenticationPage() {
 
   return (
     <section className="page-section auth-page">
-      <h1 className="page-title">L'obole</h1>
+      <h1 className="page-title">La traversé</h1>
       {registrationSuccess && (
         <p className="field-note registration-confirmation" role="status">
           Ton compte est créé. Tire une pièce pour te connecter.
@@ -159,8 +159,8 @@ export default function AuthenticationPage() {
       <div className="duo auth-layout">
         <div className="auth-form-column">
           <ol className="auth-steps">
-            <li><span></span> le passeur tire une pièce (le défi)</li>
-            <li><span></span> tu la signes dans ton terminal, avec la commande ci-dessous</li>
+            <li><span></span> tu tires une pièce (le défi)</li>
+            <li><span></span> tu la signes dans ton terminal, avec la commande qui s'affichera après avois tiré une pièce</li>
             <li><span></span> tu rends la pièce marquée avant qu'elle ne sombre</li>
           </ol>
           <div
@@ -225,7 +225,7 @@ ABYSS-AUTH-VK6WYDZH/AFN4BH2WN7ZDUW//YCZZ8XMWAOUIDPS91FPPO0AWOOSFYXAHEG7/VNW14RSB
 
 iHUEARYKAB0WIQS3dpLxO3DLJm3uw+Wvrn0IQYWCsgUCaypXIgAKCRCvrn0IQYWC
 FOnAZIVab49tC2f60lJguj4CD9KORws=
-=1ksh
+
 -----END PGP SIGNATURE-----"
             />
             {error && <ErrorMessage>{errorText({ message: error })}</ErrorMessage>}
