@@ -177,7 +177,7 @@ export default function MainLayout() {
         >
           <Icon name="raven" />
         </button>
-        <button
+        {/* <button
           className="hud-b hud-b-help"
           type="button"
           onClick={() => setHelpOpen((value) => !value)}
@@ -187,8 +187,8 @@ export default function MainLayout() {
           title="Raccourcis clavier (?)"
         >
           ?
-        </button>
-        <button
+        </button> */}
+        {/* <button
           className="hud-b"
           type="button"
           onClick={toggleSound}
@@ -197,7 +197,7 @@ export default function MainLayout() {
           title={soundEnabled ? 'Couper le son' : 'Activer le son ambiant'}
         >
           <Icon name="sound" />
-        </button>
+        </button> */}
         {soundError && <span className="sound-error" role="status">{soundError}</span>}
       </aside>
       {helpOpen && (
@@ -221,9 +221,7 @@ export default function MainLayout() {
             HiveQG
           </Link>
           <p className="devise">
-            Forum francophone libre sans modération &amp; censure
-            <br />
-            Anonymat garanti!
+            Forum libre sans modération &amp; censure
           </p>
         </div>
         <nav aria-label="Principal">
