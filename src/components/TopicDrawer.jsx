@@ -108,18 +108,18 @@ export default function TopicDrawer({
       <button className={`drawer-veil ${isOpen ? 'on' : ''}`} type="button" onClick={closeDrawer} aria-label="Fermer le sujet" />
       <aside className={`topic-drawer tiroir ${isOpen ? 'on' : ''}`} role="dialog" aria-modal={isOpen} aria-label="Sujet et réponses">
         <div className="drawer-bar t-barre">
-          <button className="text-button" type="button" onClick={closeDrawer}>
+          {/* <button className="text-button" type="button" onClick={closeDrawer}>
             ← retour aux fosses
-          </button>
-          <button
+          </button> */}
+          {/* <button
             className={`text-button t-garde ${saved ? 'saved' : ''}`}
             type="button"
             onClick={() => onToggleSaved(topic.id)}
             aria-pressed={saved}
           >
             {saved ? 'pierre gardée · local' : 'garder cette pierre'}
-          </button>
-          <span className="t-esc">Échap</span>
+          </button> */}
+          {/* <span className="t-esc">Échap</span> */}
         </div>
         <div className="drawer-scroll t-defile maquette-replies">
           <article className="maquette-fosse">

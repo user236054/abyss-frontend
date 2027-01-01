@@ -1,6 +1,7 @@
 import ReactMarkdown from 'react-markdown';
 import { useState } from 'react';
 
+
 const syntaxPattern = /\{(braise|sauge|ocre|nuit)\}([\s\S]*?)\{\/\1\}|\|\|([\s\S]*?)\|\|/g;
 
 function remarkAbyssSyntax() {
@@ -107,6 +108,7 @@ export default function RichText({ children, className = '' }) {
           ),
         }}
       >
+  
         {text}
       </ReactMarkdown>
     </div>

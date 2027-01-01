@@ -211,7 +211,7 @@ export default function BoardPage() {
             placeholder="chercher une fosse"
             aria-label="Chercher une fosse"
           />
-          <kbd>/</kbd>
+          {/* <kbd>/</kbd> */}
         </label>
         <button
           className={`saved-filter garde-b ${savedOnly ? 'active' : ''}`}
@@ -219,7 +219,7 @@ export default function BoardPage() {
           aria-pressed={savedOnly}
           onClick={() => setSavedOnly((value) => !value)}
         >
-          gardées           <span>{saved.size || ''}</span>
+          {/* gardées           <span>{saved.size || ''}</span> */}
         </button>
         <span className="board-count compte" aria-live="polite">
           {filteredTopics.length} fosses chargées

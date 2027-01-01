@@ -120,7 +120,7 @@ export default function AuthenticationPage() {
       if (!response?.token) throw new Error('La réponse de connexion ne contient pas de token.');
       await signIn(response.token, { pseudo: response.pseudo });
       setChallenge(null);
-      setLoginSuccess('Connexion réussie. La Veillée t’attend.');
+      setLoginSuccess('Connexion réussie.');
     } catch (requestError) {
       setError(errorText(requestError));
       if (requestError instanceof ApiError && requestError.status === 401) {
@@ -170,7 +170,7 @@ export default function AuthenticationPage() {
           <p className="maquette-success" role="status">{loginSuccess}</p>
         ) : (
           <>
-            <p className="field-note">Tu es déjà connecté.</p>
+            {/* <p className="field-note">Tu es déjà connecté.</p> */}
             <p className="ligne">
               <Link className="button button-primary" to="/veillee">La Veillée</Link>
               <button className="button button-quiet" type="button" onClick={disconnect} disabled={signingOut}>
@@ -183,6 +183,7 @@ export default function AuthenticationPage() {
       </section>
     );
   }
+  
 
   return (
     <section className="page-section auth-page">

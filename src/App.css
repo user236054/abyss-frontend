@@ -389,7 +389,7 @@ main.page {
 
 .button-secondary::after,
 .btn.v::after {
-  background: var(--ambre);
+  background: var(--sang);
 }
 
 .button-secondary:not(:disabled):hover,
@@ -409,6 +409,19 @@ main.page {
 .text-button.saved {
   color: var(--os);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .text-link,
 .field-note a {
@@ -824,7 +837,8 @@ main.page {
 
 .cmd-os button[aria-selected='true'] {
   color: var(--os);
-  border-bottom-color: var(--ambre);
+  /* border-bottom-color: var(--ambre); */
+  color: var(--sang);
 }
 
 .cmd-copie {
@@ -1002,8 +1016,9 @@ main.page {
 }
 
 .density-switch button[aria-pressed='true'] {
-  border-bottom-color: var(--sang);
-  color: var(--os);
+  /* border-bottom-color: var(--sang); */
+  
+  color: var(--sang);
   background: none;
 }
 
@@ -1118,7 +1133,7 @@ main.page {
 .strate::after {
   height: 1px;
   flex: 1;
-  border-top: 1px solid var(--fil);
+  /* border-top: 1px solid var(--fil); */
   content: '';
 }
 
@@ -1454,7 +1469,7 @@ main.page {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 28px;
-  border-bottom: 1px solid var(--fil);
+  /* border-bottom: 1px solid var(--fil); */
 }
 
 .drawer-scroll,
@@ -1918,7 +1933,7 @@ main.page {
   margin: 0 0 18px;
   padding: 2px;
   border-radius: 50%;
-  background: conic-gradient(var(--ambre) var(--reste), var(--fil) 0);
+  background: conic-gradient(var(--sang) var(--reste), var(--fil) 0);
 }
 
 .obole > div {
@@ -2529,8 +2544,8 @@ main.page {
 
 .maquette-page {
   width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
+  max-width: 1160px;
+  /* margin: 0 auto; */
   padding: 0 10px 60px;
 }
 
@@ -2595,7 +2610,7 @@ main.page {
 .maquette-face-choice {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0px;
   margin-bottom: 16px;
 }
 
@@ -2610,7 +2625,9 @@ main.page {
 }
 
 .maquette-page .maquette-face-choice button[aria-pressed='true'] {
-  border-bottom-color: var(--m-braise);
+  /* border-bottom-color: var(--m-braise); */
+  color: var(--sang);
+  background-color: #000;
 }
 
 .maquette-field {
@@ -2701,7 +2718,8 @@ main.page {
 }
 
 .abyss-editor-toolbar .abyss-editor-tabs button.active {
-  border-bottom: 2px solid var(--m-braise);
+  /* border-bottom: 2px solid var(--m-braise); */
+  color: var(--sang);
 }
 
 .maquette-page .abyss-editor textarea,
@@ -2756,9 +2774,11 @@ main.page {
 
 .rich-text blockquote {
   padding-left: 12px;
-  border-left: 3px solid var(--m-trait);
+  /* border-left: 3px solid var(--m-trait); */
   color: var(--m-doux);
   font-style: italic;
+  border: none;
+  background-color: #463f3f5a;
 }
 
 .rich-text p + p {
@@ -2807,11 +2827,11 @@ main.page {
   display: inline-block;
   min-height: 42px;
   padding: 9px 20px;
-  border: 1px solid var(--m-trait);
-  border-bottom: 2px solid var(--m-braise);
+  /* border: 1px solid var(--m-trait); */
+  /* border-bottom: 2px solid var(--m-braise); */
   border-radius: 0;
   color: var(--m-encre);
-  background: transparent;
+  background: var(--m-champ);
   font: 700 15px/1.4 'Alegreya SC', Georgia, serif;
   letter-spacing: 0;
   text-align: center;
@@ -2825,7 +2845,8 @@ main.page {
 
 .maquette-page .maquette-button:hover,
 .maquette-replies .maquette-button:hover {
-  background: var(--m-champ);
+  /* background: var(--m-champ); */
+  color: var(--sang);
 }
 
 .maquette-page .maquette-button:disabled,
@@ -2846,6 +2867,8 @@ main.page {
 .maquette-page .maquette-button,
 .maquette-page .maquette-danger {
   cursor: pointer;
+  border: none;
+  margin-top: 10px;
 }
 
 .maquette-success {
@@ -3112,21 +3135,24 @@ main.page {
 .maquette-replies .visage {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0px;
+  border: 1px solid var(--m-trait);
 }
 
 .maquette-replies .visage button {
   min-height: 42px;
   padding: 9px 20px;
-  border: 1px solid var(--m-trait);
-  border-bottom: 2px solid var(--m-trait);
+  /* border: 1px solid var(--m-trait); */
+  border-right: none;
+  /* border-bottom: 2px solid var(--m-trait); */
   color: var(--m-encre);
   background: transparent;
   font: 700 15px 'Alegreya SC', Georgia, serif;
 }
 
 .maquette-replies .visage button[aria-pressed='true'] {
-  border-bottom-color: var(--m-braise);
+  /* border-bottom-color: var(--m-braise); */
+  background-color: var(--cendre);
 }
 
 .maquette-reply-form .maquette-button {

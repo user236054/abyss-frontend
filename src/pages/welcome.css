@@ -7,6 +7,10 @@
   padding: 0;
 }
 
+
+
+
+
 .wp {
   --fond: #111218;
   --trait: #2c2f3a;
@@ -84,10 +88,42 @@
   font-size: 0.9em;
 }
 
+/* 1. Le lien par défaut : texte seul, pas de trait */
 .wp .welcome-nav a {
-  padding-bottom: 3px;
-  border-bottom: 2px solid transparent;
+  position: relative; /* Indispensable pour placer le trait en dessous */
+  padding-bottom: 8px; /* Laisse de la place pour le trait */
+  color: var(--cendre);
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
+
+/* 2. Le trait SVG personnalisé (caché au repos avec scaleX(0)) */
+.wp .welcome-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 7px;
+  background: var(--sang); /* Couleur rouge/sang demandée */
+  transform: scaleX(0); /* Invisible quand on ne survole pas */
+  transform-origin: left;
+  content: '';
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C20 2 39 6 57 4S86 1 99 3C80 5 66 7 45 6.500S15 8 1 5Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C20 2 39 6 57 4S86 1 99 3C80 5 66 7 45 6.500S15 8 1 5Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+
+/* 3. Au survol : le texte s'éclaircit et le trait --sang apparaît */
+.wp .welcome-nav a:hover {
+  color: var(--os);
+}
+
+.wp .welcome-nav a:hover::after {
+  transform: scaleX(1); /* Déploie le trait */
+}
+
+
+
 
 .wp .welcome-nav a:hover {
   border-color: var(--braise);
@@ -113,6 +149,7 @@
 
 .wp .welcome-droite {
   grid-column: 3;
+  margin-top: 50px;
 }
 
 .wp .welcome-main h1 {
@@ -125,8 +162,8 @@
 .wp .welcome-sous {
   margin-top: 18px;
   color: var(--os);
-  font-size: 1.2em;
-  font-style: italic;
+  /* font-size: 1em; */
+  /* font-style: italic; */
 }
 
 .wp strong {
@@ -135,14 +172,15 @@
 }
 
 .wp .welcome-droite p + p {
-  margin-top: 18px;
+  margin-top: 5px;
+  padding-left: 17px;
 }
 
 .wp .welcome-regle {
-  margin-bottom: 22px;
-  padding-left: 16px;
+  /* margin-bottom: 22px; */
+  padding-left: 17px;
   /* border-left: 3px solid var(--braise); */
-  font-size: 1.2em;
+  /* font-size: 1.2em; */
 }
 
 .wp .welcome-regle span {
@@ -155,15 +193,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 30px;
+  margin-top: 10px;
 }
+
+
+
+
+
 
 .wp .btn {
   display: inline-block;
   padding: 11px 22px;
   transform: none;
-  border: 1px solid #4a4c57;
-  border-bottom: 2px solid var(--braise);
+  /* border: 1px solid #4a4c57; */
+  /* border-bottom: 2px solid var(--braise); */
   border-radius: 0;
   background: rgb(17 18 24 / 80%);
   color: var(--os);
@@ -177,7 +220,10 @@
 .wp .btn::after {
   display: none;
   content: none;
+  
 }
+
+
 
 .wp .btn:hover {
   transform: translateY(-2px);

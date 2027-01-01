@@ -65,9 +65,9 @@ export default function ComposeTopicPage() {
             id="topic-content"
             value={content}
             onChange={setContent}
-            placeholder="Raconte. Entoure un secret de ||deux barres|| pour le caviarder."
+            placeholder="Raconte..."
           />
-          <p className="field-note">Le caviardage est visuel : le texte complet reste envoyé au serveur.</p>
+          {/* <p className="field-note">Le caviardage est visuel : le texte complet reste envoyé au serveur.</p> */}
         </div>
         {error && <ErrorMessage>{error}</ErrorMessage>}
         {success && <p className="maquette-success" role="status">{success}</p>}
