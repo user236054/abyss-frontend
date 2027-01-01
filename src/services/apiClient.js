@@ -1,4 +1,4 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://supports-provider-aug-hans.trycloudflare.com/api').replace(/\/+$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://requiring-buzz-lie-confidentiality.trycloudflare.com/api').replace(/\/+$/, '');
 
 export function apiAssetUrl(path) {
   const apiUrl = new URL(API_BASE_URL, window.location.origin);
