@@ -1251,6 +1251,30 @@ main.page {
   -webkit-line-clamp: 3;
 }
 
+.topic-avatar {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.avec-avatar .stone {
+  justify-content: flex-start;
+}
+
+.topic-register.density-mini .topic-avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.topic-register.density-airy .topic-avatar {
+  width: 64px;
+  height: 64px;
+}
+
 .stone-meta,
 .st-m {
   display: grid;
@@ -2584,7 +2608,7 @@ main.page {
 .maquette-page .field-note,
 .maquette-replies .field-note {
   color: var(--m-doux);
-  font-family: 'Alegreya', Georgia, serif;
+  font-family:  serif;
 }
 
 .maquette-page .field-label {

@@ -1,4 +1,5 @@
 import Icon from './Icons.jsx';
+import { apiAssetUrl } from '../services/apiClient.js';
 
 function displayDate(value) {
   if (!value) return 'date inconnue';
@@ -18,18 +19,27 @@ export default function TopicCard({ topic, replies, onOpen, shape = 0, depth, sa
   const anonymous = topic.is_anonym === true || topic.is_anonym === 1
     || topic.is_anonym === '1' || topic.is_anonym === 'true';
   const author = anonymous ? 'sans visage' : topic?.user?.pseudo || 'membre';
+  const avatar = !anonymous && typeof topic?.user === 'object'
+    ? topic.user?.avatar
+    : null;
+  const avatarUrl = avatar
+    ? (/^https?:\/\//i.test(avatar) ? avatar : apiAssetUrl(`/storage/${avatar}`))
+    : null;
   const views = Number(topic.watch_topic) || 0;
   const created = new Date(topic.created_at);
   const date = Number.isNaN(created.getTime()) ? null : created;
 
   return (
-    <article className={`topic-stone parcelle ${depth || ''} ${saved ? 'gardee' : ''}`.trim()}>
+    <article className={`topic-stone parcelle ${depth || ''} ${saved ? 'gardee' : ''} ${avatarUrl ? 'avec-avatar' : ''}`.trim()}>
       <button
         className={`stone stone-link stone-shape-${shape % 4} s${shape % 4}`}
         type="button"
         onClick={() => onOpen(topic)}
         aria-label={`${title} — ${author}, ${views} ${views === 1 ? 'vue' : 'vues'}, ${replies} ${replies === 1 ? 'râle' : 'râles'}${date ? `, créé le ${date.toLocaleString('fr-FR')}` : ''}`}
       >
+        {avatarUrl && (
+          <img className="topic-avatar" src={avatarUrl} alt="" aria-hidden="true" />
+        )}
         <span className="stone-title st-t">{title}</span>
         <span className="stone-meta st-m">
           <span className="stone-author st-auteur">{author}</span>
