@@ -1154,7 +1154,8 @@ main.page {
 .stones {
   --col: 148px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--col), 1fr));
+  grid-template-columns: repeat(auto-fill, var(--col));
+  justify-content: start;
   align-items: end;
   gap: 28px 18px;
 }
@@ -1176,7 +1177,12 @@ main.page {
 .stone {
   position: relative;
   min-width: 0;
-  min-height: 120px;
+  height: 210px;
+  box-sizing: border-box;
+}
+
+.topic-stone {
+  width: 100%;
 }
 
 .stone-link,
@@ -1186,9 +1192,9 @@ main.page {
   display: flex;
   width: 100%;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
-  min-height: 120px;
+  height: 210px;
   padding: 24px 12px 10px;
   border: 1px solid var(--suie);
   color: var(--pierre-txt);
@@ -1241,6 +1247,9 @@ main.page {
 .stone-title,
 .st-t {
   display: -webkit-box;
+  height: 53.1px;
+  min-height: 53.1px;
+  flex: none;
   overflow: hidden;
   color: var(--pierre-txt);
   font: 500 15px/1.18 var(--got);
@@ -1251,10 +1260,37 @@ main.page {
   -webkit-line-clamp: 3;
 }
 
+.topic-avatar {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.avec-avatar .stone {
+  justify-content: flex-start;
+}
+
+.topic-register.density-mini .topic-avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.topic-register.density-airy .topic-avatar {
+  width: 64px;
+  height: 64px;
+}
+
 .stone-meta,
 .st-m {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 47.2px;
+  flex: none;
   justify-items: center;
   align-items: center;
   gap: 3px 8px;
@@ -1332,18 +1368,40 @@ main.page {
 .topic-register.density-mini .topic-stone,
 .topic-register.density-mini .stone-link,
 #registre[data-dens='mini'] .stone {
-  min-height: 88px;
+  width: 116px;
+  height: 180px;
 }
 
 .topic-register.density-mini .stone-link,
 #registre[data-dens='mini'] .stone {
   padding: 20px 8px 7px;
+  justify-content: flex-start;
+}
+
+.topic-register.density-mini .topic-avatar {
+  width: 40px;
+  height: 40px;
 }
 
 .topic-register.density-mini .stone-title,
 #registre[data-dens='mini'] .st-t {
   font-size: 13px;
-  -webkit-line-clamp: 2;
+  height: 46.2px;
+  min-height: 46.2px;
+  line-height: 1.18;
+  -webkit-line-clamp: 3;
+}
+
+.topic-register.density-mini .stone-meta,
+#registre[data-dens='mini'] .st-m {
+  gap: 2px 4px;
+  min-height: 43.2px;
+  line-height: 1.1;
+}
+
+.topic-register.density-mini .stone-date,
+#registre[data-dens='mini'] .st-date {
+  font-size: 9px;
 }
 
 .topic-register.density-mini .stone-shape-0,
@@ -1353,18 +1411,28 @@ main.page {
 .topic-register.density-airy .topic-stone,
 .topic-register.density-airy .stone-link,
 #registre[data-dens='aere'] .stone {
-  min-height: 160px;
+  width: 206px;
+  height: 244px;
 }
 
 .topic-register.density-airy .stone-link,
 #registre[data-dens='aere'] .stone {
   padding: 32px 16px 14px;
+  justify-content: flex-start;
+}
+
+.topic-register.density-airy .topic-avatar {
+  width: 64px;
+  height: 64px;
 }
 
 .topic-register.density-airy .stone-title,
 #registre[data-dens='aere'] .st-t {
   font-size: 19px;
-  -webkit-line-clamp: 4;
+  height: 67.4px;
+  min-height: 67.4px;
+  line-height: 1.18;
+  -webkit-line-clamp: 3;
 }
 
 .parcelle {
@@ -2584,7 +2652,7 @@ main.page {
 .maquette-page .field-note,
 .maquette-replies .field-note {
   color: var(--m-doux);
-  font-family: 'Alegreya', Georgia, serif;
+  font-family:  serif;
 }
 
 .maquette-page .field-label {

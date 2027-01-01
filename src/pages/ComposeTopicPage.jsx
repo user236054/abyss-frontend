@@ -6,7 +6,7 @@ import MarkdownEditor from '../components/MarkdownEditor.jsx';
 import { ErrorMessage } from '../components/StatusMessage.jsx';
 
 export default function ComposeTopicPage() {
-  const { token, user } = useAuth();
+  const { token } = useAuth();
   const navigate = useNavigate();
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -23,10 +23,6 @@ export default function ComposeTopicPage() {
 
   async function submit(event) {
     event.preventDefault();
-    if (!user?.id) {
-      setError('Le profil authentifié ne contient pas d’identifiant utilisateur.');
-      return;
-    }
     setSaving(true);
     setError('');
     try {
