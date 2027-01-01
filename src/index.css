@@ -176,7 +176,7 @@ summary:focus-visible {
 
 ::selection {
   color: var(--noir);
-  background: var(--ambre);
+  background: var(--song);
 }
 
 ::-webkit-scrollbar {

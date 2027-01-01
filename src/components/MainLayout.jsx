@@ -217,7 +217,7 @@ export default function MainLayout() {
       )}
       <header className="page main-header">
         <div className="marque">
-          <Link className="logo" to="/veillee">
+          <Link className="logo" to="/">
             HiveQG
           </Link>
           <p className="devise">

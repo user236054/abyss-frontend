@@ -18,9 +18,10 @@ export default function WelcomePage() {
         <main className="welcome-main">
           <div className="welcome-col welcome-gauche">
             <h1>Bienvenue sur Abyss</h1>
-            <p className="welcome-sous">Le forum où on te promet l'anonymat total… et où on te regarde de travers si tu oses y croire à 100%.</p>
+            <p className="welcome-sous">Le forum où on te promet l'anonymat total… <br />et où on te regarde de travers si tu oses y croire à 100%.</p>
             <div className="welcome-actions">
-              <Link className="btn" to="/sceller">S'enterrer</Link>
+              {/* <Link className="btn" to="/sceller">S'enterrer</Link> */}
+              <Link className="button button-primary" to="/sceller">S'enterrer</Link>
               <Link className="btn second" to="/obole">Déjà une clé ? L'Obole</Link>
             </div>
           </div>
