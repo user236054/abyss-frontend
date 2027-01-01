@@ -57,9 +57,10 @@ export default function IdentityPage() {
   }, [avatarPreview]);
 
   const profile = profiles[0] || null;
-  const avatarUrl = profile?.avatar
+  const avatarUrl = profile?.avatar_url
+    || (profile?.avatar
     ? (/^https?:\/\//i.test(profile.avatar) ? profile.avatar : apiAssetUrl(`/storage/${profile.avatar}`))
-    : null;
+    : null);
 
   async function saveProfile(event) {
     event.preventDefault();
