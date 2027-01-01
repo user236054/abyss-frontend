@@ -51,9 +51,9 @@ export default function TopicCard({ topic, replies, onOpen, shape = 0, depth, sa
         aria-label={`${title} — ${author}, ${views} ${views === 1 ? 'vue' : 'vues'}, ${replies} ${replies === 1 ? 'râle' : 'râles'}${date ? `, créé le ${date.toLocaleString('fr-FR')}` : ''}`}
       >
         {visual}
+        <span className="stone-author st-auteur">{author}</span>
         <span className="stone-title st-t">{title}</span>
         <span className="stone-meta st-m">
-          <span className="stone-author st-auteur">{author}</span>
           <span className="stone-stat st-vues" aria-label={`${views} ${views === 1 ? 'vue' : 'vues'}`}>
             <Icon name="eye" />
             <b>{views}</b>
@@ -72,11 +72,11 @@ export default function TopicCard({ topic, replies, onOpen, shape = 0, depth, sa
         </span>
       </button>
       <span className="stone-shadow sol" aria-hidden="true" />
-      <span className="tip">
+      {/* <span className="tip">
         <span><em>{depth === 'surface' ? 'à la surface' : depth === 'under' ? 'sous la nappe' : 'au fond'}</em></span>
         <span><em>par </em>{author}</span>
         <span><em>{replies} {replies === 1 ? 'râle' : 'râles'}</em></span>
-      </span>
+      </span> */}
     </article>
   );
 }
