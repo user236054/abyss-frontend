@@ -1152,7 +1152,7 @@ main.page {
 
 .stones-grid,
 .stones {
-  --col: 148px;
+  --col: 170px;
   display: grid;
   grid-template-columns: repeat(auto-fill, var(--col));
   justify-content: start;
@@ -1162,13 +1162,13 @@ main.page {
 
 .topic-register.density-mini .stones-grid,
 #registre[data-dens='mini'] .stones {
-  --col: 116px;
+  --col: 133px;
   gap: 22px 12px;
 }
 
 .topic-register.density-airy .stones-grid,
 #registre[data-dens='aere'] .stones {
-  --col: 206px;
+  --col: 237px;
   gap: 40px 26px;
 }
 
@@ -1177,7 +1177,7 @@ main.page {
 .stone {
   position: relative;
   min-width: 0;
-  height: 210px;
+  height: 208px;
   box-sizing: border-box;
 }
 
@@ -1193,8 +1193,8 @@ main.page {
   width: 100%;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 8px;
-  height: 210px;
+  gap: 5px;
+  height: 208px;
   padding: 24px 12px 10px;
   border: 1px solid var(--suie);
   color: var(--pierre-txt);
@@ -1211,7 +1211,7 @@ main.page {
 .stone:focus-visible {
   transform: translateY(-4px);
   box-shadow: none;
-  border-color: var(--ambre);
+  border-color: none;
   opacity: 1 !important;
   filter: none !important;
 }
@@ -1247,8 +1247,7 @@ main.page {
 .stone-title,
 .st-t {
   display: -webkit-box;
-  height: 53.1px;
-  min-height: 53.1px;
+  max-height: 53.1px;
   flex: none;
   overflow: hidden;
   color: var(--pierre-txt);
@@ -1289,7 +1288,7 @@ main.page {
   display: grid;
   grid-template-columns: 1fr 1fr;
   width: 100%;
-  min-height: 47.2px;
+  margin-top: auto;
   flex: none;
   justify-items: center;
   align-items: center;
@@ -1301,8 +1300,9 @@ main.page {
 
 .stone-author,
 .st-auteur {
-  grid-column: 1 / -1;
+  width: 100%;
   max-width: 100%;
+  flex: none;
   overflow: hidden;
   color: var(--os);
   text-align: center;
@@ -1368,13 +1368,14 @@ main.page {
 .topic-register.density-mini .topic-stone,
 .topic-register.density-mini .stone-link,
 #registre[data-dens='mini'] .stone {
-  width: 116px;
-  height: 180px;
+  width: 133px;
+  height: 176px;
 }
 
 .topic-register.density-mini .stone-link,
 #registre[data-dens='mini'] .stone {
-  padding: 20px 8px 7px;
+  padding: 16px 8px 7px;
+  gap: 4px;
   justify-content: flex-start;
 }
 
@@ -1386,8 +1387,7 @@ main.page {
 .topic-register.density-mini .stone-title,
 #registre[data-dens='mini'] .st-t {
   font-size: 13px;
-  height: 46.2px;
-  min-height: 46.2px;
+  max-height: 46.2px;
   line-height: 1.18;
   -webkit-line-clamp: 3;
 }
@@ -1395,7 +1395,6 @@ main.page {
 .topic-register.density-mini .stone-meta,
 #registre[data-dens='mini'] .st-m {
   gap: 2px 4px;
-  min-height: 43.2px;
   line-height: 1.1;
 }
 
@@ -1411,13 +1410,14 @@ main.page {
 .topic-register.density-airy .topic-stone,
 .topic-register.density-airy .stone-link,
 #registre[data-dens='aere'] .stone {
-  width: 206px;
-  height: 244px;
+  width: 237px;
+  height: 236px;
 }
 
 .topic-register.density-airy .stone-link,
 #registre[data-dens='aere'] .stone {
-  padding: 32px 16px 14px;
+  padding: 24px 16px 14px;
+  gap: 5px;
   justify-content: flex-start;
 }
 
@@ -1429,8 +1429,7 @@ main.page {
 .topic-register.density-airy .stone-title,
 #registre[data-dens='aere'] .st-t {
   font-size: 19px;
-  height: 67.4px;
-  min-height: 67.4px;
+  max-height: 67.4px;
   line-height: 1.18;
   -webkit-line-clamp: 3;
 }
